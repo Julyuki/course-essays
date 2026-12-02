@@ -1,0 +1,58 @@
+<Slide style={{ width: 1280, height: 720, background: '#F4F1EA', padding: '20px 70px', fontFamily: 'PingFang SC, Helvetica Neue, Arial, sans-serif', color: '#171614' }}>
+    <Box style={{ height: 100, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ width: 4, height: 40, background: '#D1543A' }} />
+        <Text style={{ fontSize: 36, fontWeight: 'bold' }}>供应链全景：从面料到顾客</Text>
+        <Box style={{ flex: 1 }} />
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>模块一 / 01</Text>
+    </Box>
+    <Box style={{ height: 540, gap: 16, justifyContent: 'space-between' }}>
+        <Box style={{ height: 320, flexDirection: 'row', alignItems: 'stretch' }}>
+            <Box style={{ width: 252, background: '#F7D154', padding: 22, justifyContent: 'space-between' }}>
+                <Box>
+                    <Text style={{ fontSize: 15, letterSpacing: 2, color: '#171614' }}>UPSTREAM</Text>
+                    <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#171614', marginTop: 10 }}>上游 · 供应</Text>
+                </Box>
+                <Text style={{ fontSize: 17, lineHeight: 1.6, color: '#171614' }}>面辅料供应商<br />OEM / ODM 成衣工厂<br /><br />小批量、多批次采购；面料溯源到成衣检测的全链路品控</Text>
+            </Box>
+            <Box style={{ width: 44, justifyContent: 'center', alignItems: 'center' }}>
+                <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#D1543A' }}>→</Text>
+            </Box>
+            <Box style={{ width: 300, background: 'rgba(140,135,126,0.18)', padding: 22, justifyContent: 'space-between' }}>
+                <Box>
+                    <Text style={{ fontSize: 15, letterSpacing: 2, color: '#D1543A' }}>MIDSTREAM</Text>
+                    <Text style={{ fontSize: 26, fontWeight: 'bold', marginTop: 10 }}>中游 · 企划与仓储</Text>
+                </Box>
+                <Text style={{ fontSize: 17, lineHeight: 1.6 }}>商品企划与双创意中心设计<br />数字化协同平台（MES / 自动排产）<br />总仓 + 区域分仓</Text>
+            </Box>
+            <Box style={{ width: 44, justifyContent: 'center', alignItems: 'center' }}>
+                <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#D1543A' }}>→</Text>
+            </Box>
+            <Box style={{ width: 290, background: 'rgba(140,135,126,0.18)', padding: 22, justifyContent: 'space-between' }}>
+                <Box>
+                    <Text style={{ fontSize: 15, letterSpacing: 2, color: '#D1543A' }}>DOWNSTREAM</Text>
+                    <Text style={{ fontSize: 26, fontWeight: 'bold', marginTop: 10 }}>下游 · 分销</Text>
+                </Box>
+                <Text style={{ fontSize: 17, lineHeight: 1.6 }}>直营大店为主<br />电商 / 小程序 / DTC 官网<br />海外门店与区域本土仓</Text>
+            </Box>
+            <Box style={{ width: 44, justifyContent: 'center', alignItems: 'center' }}>
+                <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#D1543A' }}>→</Text>
+            </Box>
+            <Box style={{ flex: 1, background: '#D1543A', padding: 20, justifyContent: 'space-between' }}>
+                <Text style={{ fontSize: 15, letterSpacing: 2, color: '#F4F1EA' }}>CUSTOMER</Text>
+                <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#F4F1EA' }}>终端顾客</Text>
+                <Text style={{ fontSize: 17, lineHeight: 1.6, color: '#F4F1EA' }}>全渠道触达；订单可门店发货或到店自提</Text>
+            </Box>
+        </Box>
+        <Box style={{ height: 96, background: 'rgba(140,135,126,0.20)', padding: '16px 26px', flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+            <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#D1543A', width: 150 }}>数据反馈回路</Text>
+            <Text style={{ fontSize: 19, color: '#171614', lineHeight: 1.5 }}>门店 POS / 线上销售数据 → 上市 3 天需求预测 → 小单快反返单（最短 7 天）→ 再次上架</Text>
+        </Box>
+        <Box style={{ borderLeft: '4px solid #D1543A', paddingLeft: 18 }}>
+            <Text style={{ fontSize: 19, lineHeight: 1.55 }}>货怎么走是次要的，数据能不能及时回来，才是这条链转不转得动的关键。</Text>
+        </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>图：小组依据公开资料自行绘制，非企业内部流程图</Text>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>06 / 21</Text>
+    </Box>
+</Slide>

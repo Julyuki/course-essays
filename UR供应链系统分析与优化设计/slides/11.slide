@@ -1,0 +1,30 @@
+<Slide style={{ width: 1280, height: 720, background: '#171614', padding: '20px 70px', fontFamily: 'PingFang SC, Helvetica Neue, Arial, sans-serif', color: '#F4F1EA' }}>
+    <Box style={{ height: 100, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ width: 4, height: 40, background: '#D1543A' }} />
+        <Text style={{ fontSize: 36, fontWeight: 'bold' }}>仓储布局：门店即前置仓</Text>
+        <Box style={{ flex: 1 }} />
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>模块二 / 02</Text>
+    </Box>
+    <Box style={{ height: 540, flexDirection: 'row', gap: 30 }}>
+        <Image src="assets/warehouse_racks.png" style={{ width: 640, height: 540, objectFit: 'cover' }} />
+        <Box style={{ flex: 1, justifyContent: 'space-between', padding: '4px 0' }}>
+            <Box>
+                <Text style={{ fontSize: 17, letterSpacing: 3, color: '#F7D154' }}>STORAGE NETWORK</Text>
+                <Text style={{ fontSize: 46, fontWeight: 'bold', lineHeight: 1.25, marginTop: 12 }}>门店即前置仓</Text>
+            </Box>
+            <Box style={{ gap: 12 }}>
+                <Text style={{ fontSize: 19, lineHeight: 1.5 }}><span style={{ fontWeight: 'bold', color: '#D1543A' }}>总仓 / 区域分仓</span>　全国集中收货、分拣与调拨中枢</Text>
+                <Text style={{ fontSize: 19, lineHeight: 1.5 }}><span style={{ fontWeight: 'bold', color: '#D1543A' }}>门店仓</span>　千平大店既是卖场，也是离顾客最近的库存点</Text>
+                <Text style={{ fontSize: 19, lineHeight: 1.5 }}><span style={{ fontWeight: 'bold', color: '#D1543A' }}>店仓一体</span>　线上订单可由门店发货或到店自提，库存全渠道共享</Text>
+                <Text style={{ fontSize: 19, lineHeight: 1.5 }}><span style={{ fontWeight: 'bold', color: '#D1543A' }}>海外区域仓</span>　重点市场本土仓直发，缩短跨境补货周期</Text>
+            </Box>
+            <Box style={{ background: '#F7D154', padding: '14px 18px' }}>
+                <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#171614', lineHeight: 1.5 }}>离顾客越近，越容易这边缺货、那边积压——成败全看数据准不准。（层级划分为小组推断）</Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>UR 供应链系统分析与优化设计 · 小组作业</Text>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>11 / 21</Text>
+    </Box>
+</Slide>

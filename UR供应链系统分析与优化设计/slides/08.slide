@@ -1,0 +1,12 @@
+<Slide style={{ width: 1280, height: 720, background: '#171614', padding: '20px 70px', position: 'relative', fontFamily: 'PingFang SC, Helvetica Neue, Arial, sans-serif', color: '#F4F1EA' }}>
+    <Image src="assets/season_shoppers.png" style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 720, objectFit: 'cover', opacity: 0.6 }} />
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 720, background: 'linear-gradient(270deg, rgba(23,22,20,0.96) 0%, rgba(23,22,20,0.58) 58%, rgba(23,22,20,0.18) 100%)' }} />
+    <Box style={{ position: 'relative', zIndex: 1, height: '100%', alignItems: 'flex-end', justifyContent: 'center' }}>
+        <Box style={{ width: 800, alignItems: 'flex-end' }}>
+            <Text style={{ fontSize: 104, fontWeight: 'bold', color: '#F7D154', lineHeight: 1.0, letterSpacing: -3 }}>02</Text>
+            <Text style={{ fontSize: 60, fontWeight: 'bold', fontFamily: 'Songti SC, Georgia, serif', lineHeight: 1.25, marginTop: 18, textAlign: 'right' }}>需求、库存与分销网络</Text>
+            <Text style={{ fontSize: 22, marginTop: 26, opacity: 0.84 }}>模块二 + 模块三　|　P08–P13</Text>
+            <Box style={{ width: 120, height: 3, background: '#D1543A', marginTop: 34 }} />
+        </Box>
+    </Box>
+</Slide>

@@ -1,0 +1,65 @@
+<Slide style={{ width: 1280, height: 720, background: '#F4F1EA', padding: '20px 70px', fontFamily: 'PingFang SC, Helvetica Neue, Arial, sans-serif', color: '#171614' }}>
+    <Box style={{ height: 100, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ width: 4, height: 40, background: '#D1543A' }} />
+        <Text style={{ fontSize: 36, fontWeight: 'bold' }}>物流成本构成：钱花在哪儿</Text>
+        <Box style={{ flex: 1 }} />
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>模块五 / 03</Text>
+    </Box>
+    <Box style={{ height: 540, flexDirection: 'row', gap: 30 }}>
+        <Box style={{ width: 660, padding: '6px 0', justifyContent: 'space-between' }}>
+            <Box style={{ width: '100%', height: 400, background: 'rgba(140,135,126,0.10)', padding: 24, justifyContent: 'space-between' }}>
+                <Text style={{ fontSize: 19, fontWeight: 'bold' }}>物流相关成本构成（小组按行业共性估计，非企业披露）</Text>
+                <Box style={{ gap: 16 }}>
+                    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                        <Text style={{ fontSize: 16, width: 190 }}>库存占用与滞销折价</Text>
+                        <Box style={{ width: 300, height: 22, background: '#D1543A' }} />
+                        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#D1543A' }}>34%</Text>
+                    </Box>
+                    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                        <Text style={{ fontSize: 16, width: 190 }}>门店与仓配运输</Text>
+                        <Box style={{ width: 230, height: 22, background: '#D1543A' }} />
+                        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#D1543A' }}>26%</Text>
+                    </Box>
+                    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                        <Text style={{ fontSize: 16, width: 190 }}>仓储租金与设备</Text>
+                        <Box style={{ width: 124, height: 22, background: '#8C877E' }} />
+                        <Text style={{ fontSize: 16, fontWeight: 'bold' }}>14%</Text>
+                    </Box>
+                    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                        <Text style={{ fontSize: 16, width: 190 }}>人力与作业</Text>
+                        <Box style={{ width: 97, height: 22, background: '#8C877E' }} />
+                        <Text style={{ fontSize: 16, fontWeight: 'bold' }}>11%</Text>
+                    </Box>
+                    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                        <Text style={{ fontSize: 16, width: 190 }}>包装与耗材</Text>
+                        <Box style={{ width: 71, height: 22, background: '#8C877E' }} />
+                        <Text style={{ fontSize: 16, fontWeight: 'bold' }}>8%</Text>
+                    </Box>
+                    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                        <Text style={{ fontSize: 16, width: 190 }}>信息系统</Text>
+                        <Box style={{ width: 62, height: 22, background: '#8C877E' }} />
+                        <Text style={{ fontSize: 16, fontWeight: 'bold' }}>7%</Text>
+                    </Box>
+                </Box>
+            </Box>
+            <Text style={{ fontSize: 16, color: '#8C877E', lineHeight: 1.5 }}>六类成本：运输、仓储、库存占用与损耗、包装、人力、信息系统；占比为小组按快时尚行业共性估计，仅用于结构性判断。</Text>
+        </Box>
+        <Box style={{ flex: 1, justifyContent: 'space-between', padding: '6px 0' }}>
+            <Box>
+                <Text style={{ fontSize: 17, letterSpacing: 2, color: '#8C877E' }}>WHERE THE MONEY GOES</Text>
+                <Text style={{ fontSize: 40, fontWeight: 'bold', lineHeight: 1.3, marginTop: 12 }}>大头不是运费，<br />而是卖不掉的库存</Text>
+            </Box>
+            <Box style={{ gap: 12 }}>
+                <Text style={{ fontSize: 19, lineHeight: 1.6 }}>公开报道季末售罄率约 <span style={{ fontWeight: 'bold', color: '#D1543A' }}>90%</span> → 仍有约 <span style={{ fontWeight: 'bold', color: '#D1543A' }}>10%</span> 商品需要折价处理。</Text>
+                <Text style={{ fontSize: 19, lineHeight: 1.6 }}>款多、生命周期短、大店陈列需要高库存深度，使库存资金占用与季末折价成为最大隐性成本；其次是覆盖全国门店的高频小批量仓配。</Text>
+            </Box>
+            <Box style={{ borderLeft: '4px solid #D1543A', paddingLeft: 18 }}>
+                <Text style={{ fontSize: 18, lineHeight: 1.6 }}>这也是下一页把售罄率放在第一位的理由。（占比与排序为小组推断）</Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>图表：小组自行绘制，占比为估计值；季末售罄率引自中国纺织报公开报道</Text>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>17 / 21</Text>
+    </Box>
+</Slide>

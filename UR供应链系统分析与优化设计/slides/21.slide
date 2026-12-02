@@ -1,0 +1,14 @@
+<Slide style={{ width: 1280, height: 720, background: '#171614', padding: '20px 70px', position: 'relative', fontFamily: 'PingFang SC, Helvetica Neue, Arial, sans-serif', color: '#F4F1EA' }}>
+    <Image src="assets/cover_store.png" style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 720, objectFit: 'cover', opacity: 0.42 }} />
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 720, background: 'linear-gradient(90deg, rgba(23,22,20,0.96) 0%, rgba(23,22,20,0.72) 62%, rgba(23,22,20,0.35) 100%)' }} />
+    <Box style={{ position: 'relative', zIndex: 1, height: '100%', width: 900, justifyContent: 'center' }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', letterSpacing: 3, color: '#F7D154' }}>CONCLUSION</Text>
+        <Text style={{ fontSize: 52, fontWeight: 'bold', fontFamily: 'Songti SC, Georgia, serif', lineHeight: 1.4, marginTop: 22 }}>UR 的竞争力不是更便宜，<br />而是更快地把不确定的需求<br />变成确定的补货。</Text>
+        <Box style={{ width: 100, height: 3, background: '#D1543A', marginTop: 34 }} />
+        <Text style={{ fontSize: 17, lineHeight: 1.85, marginTop: 26, opacity: 0.85 }}>参考资料：①《企业供应链系统分析与优化设计》作业要求文档；② 新华网、中国纺织报、经济参考网、南方+、中国经济新闻网等 2022–2026 年公开报道；③ 图表均为小组整理或自行绘制，推断部分已在对应页标注依据。</Text>
+    </Box>
+    <Box style={{ position: 'absolute', right: 70, bottom: 38, zIndex: 1, alignItems: 'flex-end' }}>
+        <Text style={{ fontSize: 30, fontWeight: 'bold' }}>谢谢 · Q&A</Text>
+        <Text style={{ fontSize: 14, opacity: 0.7, marginTop: 8 }}>UR 供应链系统分析与优化设计 · 21 / 21</Text>
+    </Box>
+</Slide>

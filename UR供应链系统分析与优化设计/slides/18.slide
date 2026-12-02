@@ -1,0 +1,48 @@
+<Slide style={{ width: 1280, height: 720, background: '#F4F1EA', padding: '20px 70px', fontFamily: 'PingFang SC, Helvetica Neue, Arial, sans-serif', color: '#171614' }}>
+    <Box style={{ height: 100, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ width: 4, height: 40, background: '#D1543A' }} />
+        <Text style={{ fontSize: 36, fontWeight: 'bold' }}>简化绩效指标表与 3 个关键指标</Text>
+        <Box style={{ flex: 1 }} />
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>模块五 / 03</Text>
+    </Box>
+    <Box style={{ height: 540, flexDirection: 'row' }}>
+        <Box style={{ width: 300, background: '#F7D154', borderLeft: '4px solid #D1543A', padding: 28, justifyContent: 'space-between' }}>
+            <Box>
+                <Text style={{ fontSize: 16, letterSpacing: 2, color: '#171614' }}>KPI SET</Text>
+                <Text style={{ fontSize: 38, fontWeight: 'bold', color: '#171614', lineHeight: 1.35, marginTop: 16 }}>指标不是<br />越多越好</Text>
+            </Box>
+            <Text style={{ fontSize: 17, color: '#4A463F', lineHeight: 1.7 }}>作业要求按顾客、内部运作、成本三类设计简化指标，并选出 2–3 个最关键的指标说明取舍理由。下表为小组自行设计。</Text>
+        </Box>
+        <Box style={{ flex: 1, paddingLeft: 30, justifyContent: 'space-between' }}>
+            <Table
+                style={{ width: '100%', height: 316 }}
+                defaultTextStyle={{ fontSize: 16, textAlign: 'center', color: '#171614' }}
+                defaultCellStyle={{ border: { left: { width: 1, color: '#8C877E' }, right: { width: 1, color: '#8C877E' }, top: { width: 1, color: '#8C877E' }, bottom: { width: 1, color: '#8C877E' } } }}
+                cells={[
+                    [
+                        { text: '维度', textStyle: { bold: true, color: '#F4F1EA' }, cellStyle: { background: { color: '#D1543A' } } },
+                        { text: '指标', textStyle: { bold: true, color: '#F4F1EA' }, cellStyle: { background: { color: '#D1543A' } } },
+                        { text: '观察口径', textStyle: { bold: true, color: '#F4F1EA' }, cellStyle: { background: { color: '#D1543A' } } },
+                    ],
+                    ['顾客', '准时交货率 / 缺货率', '订单按时履约、货架有货'],
+                    ['顾客', '顾客满意度 / 退货率', '体验与商品匹配度'],
+                    ['内部', '库存周转天数', '资金占用与变现速度'],
+                    ['内部', '售罄率 / 预测准确率', '需求匹配程度'],
+                    ['内部', '返单时效 / 订单处理时间', '快反与履约效率'],
+                    ['成本', '单位物流成本', '单件履约成本'],
+                    ['成本', '库存持有成本 / 折价率', '滞销带来的损失'],
+                ]}
+            />
+            <Box style={{ gap: 8 }}>
+                <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#D1543A' }}>最关键的三个：售罄率 · 库存周转天数 · 返单时效</Text>
+                <Box style={{ background: '#F7D154', padding: '12px 16px' }}>
+                    <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#171614', lineHeight: 1.55 }}>为什么是这三个？售罄率压住滞销，返单时效压住缺货，两头一收，周转天数自然下来。</Text>
+                </Box>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>指标表：小组自行设计，非企业披露口径</Text>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>18 / 21</Text>
+    </Box>
+</Slide>

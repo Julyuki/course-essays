@@ -1,0 +1,34 @@
+<Slide style={{ width: 1280, height: 720, background: '#F4F1EA', padding: '20px 70px', fontFamily: 'PingFang SC, Helvetica Neue, Arial, sans-serif', color: '#171614' }}>
+    <Box style={{ height: 100, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ width: 4, height: 40, background: '#D1543A' }} />
+        <Text style={{ fontSize: 36, fontWeight: 'bold' }}>卖什么、卖给谁、卖到哪里</Text>
+        <Box style={{ flex: 1 }} />
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>模块一 / 01</Text>
+    </Box>
+    <Box style={{ height: 540, flexDirection: 'row', gap: 0 }}>
+        <Box style={{ width: 700, paddingRight: 40, justifyContent: 'space-between' }}>
+            <Box style={{ gap: 22 }}>
+                <Box>
+                    <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#D1543A' }}>01　主营与品牌定位</Text>
+                    <Text style={{ fontSize: 19, lineHeight: 1.6, marginTop: 8 }}>「快奢时尚」URBAN REVIVO，主打女装、男装与配饰；以「Play Fashion 玩味时尚」和「质价比」区别于低价快时尚，2015 年起将品质提升纳入核心战略。</Text>
+                </Box>
+                <Box>
+                    <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#D1543A' }}>02　客群与市场区域</Text>
+                    <Text style={{ fontSize: 19, lineHeight: 1.6, marginTop: 8 }}>18–35 岁都市消费者；国内以一二线核心商圈大店为主，叠加天猫、京东、抖音、小程序等线上渠道，并进入英、美及东南亚等 10 余国市场。</Text>
+                </Box>
+                <Box>
+                    <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#D1543A' }}>03　上新与产品组织</Text>
+                    <Text style={{ fontSize: 19, lineHeight: 1.6, marginTop: 8 }}>500+ 全球设计团队、亚洲与欧洲双创意中心；每周上新、年推万款级新品，海外门店 40%–60% 的款式为本地化设计。款一多、周期一短，需求就很难提前算准。</Text>
+                </Box>
+            </Box>
+            <Text style={{ fontSize: 18, lineHeight: 1.6, color: '#8C877E' }}>下一页把这条链摊开来看：从一块面料，到顾客手里。</Text>
+        </Box>
+        <Box style={{ flex: 1 }}>
+            <Image src="assets/apparel_rack.png" style={{ width: '100%', height: 540, objectFit: 'cover' }} />
+        </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>资料来源：新华网、中国经济新闻网、经济参考网公开报道，小组整理</Text>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>05 / 21</Text>
+    </Box>
+</Slide>

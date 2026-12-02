@@ -1,0 +1,32 @@
+<Slide style={{ width: 1280, height: 720, background: '#F4F1EA', padding: '20px 70px', fontFamily: 'PingFang SC, Helvetica Neue, Arial, sans-serif', color: '#171614' }}>
+    <Box style={{ height: 100, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ width: 4, height: 40, background: '#D1543A' }} />
+        <Text style={{ fontSize: 36, fontWeight: 'bold' }}>协同机制：把预测变成滚动数据闭环</Text>
+        <Box style={{ flex: 1 }} />
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>模块四 / 03</Text>
+    </Box>
+    <Box style={{ height: 540, flexDirection: 'row' }}>
+        <Box style={{ width: 700, paddingRight: 40, justifyContent: 'space-between' }}>
+            <Box style={{ gap: 20 }}>
+                <Box>
+                    <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#D1543A' }}>内部协同：一条打通的闭环</Text>
+                    <Text style={{ fontSize: 19, lineHeight: 1.6, marginTop: 8 }}>商品企划 → 设计 → 生产 → 物流 → 销售由智能商品管理系统串联，配合「人货场」标签体系做配货与调拨；统一计划系统与大促前集中备货，是销售、生产、采购之间存在计划协调的明显迹象。</Text>
+                </Box>
+                <Box>
+                    <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#D1543A' }}>外部协同：把供应商接进同一张网</Text>
+                    <Text style={{ fontSize: 19, lineHeight: 1.6, marginTop: 8 }}>一站式数字化协同平台与上下游供应商数据接驳，覆盖生产、时效、品控；为工厂提供 MES 等数字化方案，共享产能与品控信息。小组推断：大促前会与核心工厂联合预测并预留产能。</Text>
+                </Box>
+            </Box>
+            <Box style={{ background: '#F7D154', padding: '14px 18px' }}>
+                <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#171614', lineHeight: 1.5 }}>协同不是多开会，而是让预测每天都被真实销售改写一次。</Text>
+            </Box>
+        </Box>
+        <Box style={{ flex: 1 }}>
+            <Image src="assets/control_tower.png" style={{ width: '100%', height: 540, objectFit: 'cover' }} />
+        </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>资料来源：中国纺织报、新华网公开报道；联合预测部分为小组推断</Text>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>15 / 21</Text>
+    </Box>
+</Slide>

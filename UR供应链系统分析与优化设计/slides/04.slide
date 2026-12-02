@@ -1,0 +1,33 @@
+<Slide style={{ width: 1280, height: 720, background: '#F4F1EA', padding: '20px 70px', fontFamily: 'PingFang SC, Helvetica Neue, Arial, sans-serif', color: '#171614' }}>
+    <Box style={{ height: 100, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ width: 4, height: 40, background: '#D1543A' }} />
+        <Text style={{ fontSize: 36, fontWeight: 'bold' }}>一家「快奢时尚」企业的体量</Text>
+        <Box style={{ flex: 1 }} />
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>模块一 / 01</Text>
+    </Box>
+    <Box style={{ height: 540, flexDirection: 'row', gap: 30 }}>
+        <Image src="assets/brand_store.png" style={{ width: 620, height: 540, objectFit: 'cover' }} />
+        <Box style={{ flex: 1, justifyContent: 'space-between', padding: '6px 0' }}>
+            <Box>
+                <Text style={{ fontSize: 17, letterSpacing: 2, color: '#8C877E' }}>截至 2026 年 · 全球线下门店总数</Text>
+                <Text style={{ fontSize: 98, fontWeight: 'bold', color: '#D1543A', lineHeight: 1.0, letterSpacing: -4 }}>450+</Text>
+                <Text style={{ fontSize: 20, marginTop: 8 }}>家，覆盖中国、东南亚、欧洲、北美等十余国</Text>
+                <Text style={{ fontSize: 13, color: '#8C877E', marginTop: 8, lineHeight: 1.45 }}>口径：官方校招资料（2026-11）称 450+，媒体按工商统计 2026 年 8 月超 500 家；其余页沿用 400+ 保守值。</Text>
+            </Box>
+            <Box style={{ gap: 8 }}>
+                <Text style={{ fontSize: 18, lineHeight: 1.5 }}><span style={{ fontWeight: 'bold', color: '#D1543A' }}>2006</span>　创立于广州，母公司 FMG 集团</Text>
+                <Text style={{ fontSize: 18, lineHeight: 1.5 }}><span style={{ fontWeight: 'bold', color: '#D1543A' }}>10+</span>　海外市场：英、美、日、新、马、泰、菲、越、印尼等</Text>
+                <Text style={{ fontSize: 18, lineHeight: 1.5 }}><span style={{ fontWeight: 'bold', color: '#D1543A' }}>10000+</span>　集团全球员工；年销售额稳站 60 亿元级</Text>
+                <Text style={{ fontSize: 18, lineHeight: 1.5 }}><span style={{ fontWeight: 'bold', color: '#D1543A' }}>TOP 1</span>　欧睿认证：中国快时尚零售额与门店数双第一</Text>
+                <Text style={{ fontSize: 18, lineHeight: 1.5 }}><span style={{ fontWeight: 'bold', color: '#D1543A' }}>7 亿</span>　2026 年投建湾区时尚产业园，补自有产能</Text>
+            </Box>
+            <Box style={{ background: '#F7D154', padding: '14px 18px' }}>
+                <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#171614', lineHeight: 1.5 }}>不是区域连锁，是能全球铺货的 SPA 零售商。</Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>数据来源：FMG 集团 2027 届校招简章、新华网 / 网易 / 南方+ / CFW 等公开报道（2022–2026），小组整理</Text>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>04 / 21</Text>
+    </Box>
+</Slide>

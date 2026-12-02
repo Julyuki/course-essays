@@ -1,0 +1,32 @@
+<Slide style={{ width: 1280, height: 720, background: '#F4F1EA', padding: '20px 70px', fontFamily: 'PingFang SC, Helvetica Neue, Arial, sans-serif', color: '#171614' }}>
+    <Box style={{ height: 100, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ width: 4, height: 40, background: '#D1543A' }} />
+        <Text style={{ fontSize: 36, fontWeight: 'bold' }}>需求特征：时尚类 + 季节类 + 高度不确定</Text>
+        <Box style={{ flex: 1 }} />
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>模块二 / 02</Text>
+    </Box>
+    <Box style={{ height: 540, gap: 10 }}>
+        <Image src="assets/season_shoppers.png" style={{ width: '100%', height: 264, objectFit: 'cover' }} />
+        <Box style={{ height: 138, flexDirection: 'row', gap: 18 }}>
+            <Box style={{ width: 350, background: 'rgba(140,135,126,0.16)', padding: 18, justifyContent: 'space-between' }}>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#D1543A' }}>淡旺季明显</Text>
+                <Text style={{ fontSize: 17, lineHeight: 1.55 }}>春夏 / 秋冬换季、节假日形成脉冲需求；大促前需提前备货，季后需求快速回落。</Text>
+            </Box>
+            <Box style={{ flex: 1, background: 'rgba(140,135,126,0.16)', padding: 18, justifyContent: 'space-between' }}>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#D1543A' }}>时尚类 · 季节类 · 不确定</Text>
+                <Text style={{ fontSize: 17, lineHeight: 1.55 }}>每周上新持续切分需求，单款深度浅、生命周期短；审美易变，爆款难以事前判断。</Text>
+            </Box>
+            <Box style={{ width: 330, background: 'rgba(140,135,126,0.16)', padding: 18, justifyContent: 'space-between' }}>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#D1543A' }}>促销与电商节放大波动</Text>
+                <Text style={{ fontSize: 17, lineHeight: 1.55 }}>618、双 11 与线上大促使短时订单成倍集中，预测难度进一步上升。</Text>
+            </Box>
+        </Box>
+        <Box style={{ background: '#F7D154', padding: '14px 20px' }}>
+            <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#171614', lineHeight: 1.55 }}>反过来看更有意思：84%+ 的准确率，意味着还有约 16% 得靠 7 天级补单兜住。（需求特征为小组整理）</Text>
+        </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>资料来源：中国纺织报、经济参考网公开报道，小组整理</Text>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>09 / 21</Text>
+    </Box>
+</Slide>

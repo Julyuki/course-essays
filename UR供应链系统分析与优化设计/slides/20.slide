@@ -1,0 +1,33 @@
+<Slide style={{ width: 1280, height: 720, background: '#F4F1EA', padding: '20px 70px', fontFamily: 'PingFang SC, Helvetica Neue, Arial, sans-serif', color: '#171614' }}>
+    <Box style={{ height: 100, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ width: 4, height: 40, background: '#D1543A' }} />
+        <Text style={{ fontSize: 36, fontWeight: 'bold' }}>四条优化建议：现状 → 原因 → 建议 → 收益</Text>
+        <Box style={{ flex: 1 }} />
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>模块六 / 04</Text>
+    </Box>
+    <Box style={{ height: 540, flexDirection: 'row' }}>
+        <Box style={{ width: 292, background: '#F7D154', borderLeft: '4px solid #D1543A', padding: 26, justifyContent: 'space-between' }}>
+            <Box>
+                <Text style={{ fontSize: 16, letterSpacing: 2, color: '#171614' }}>04 ACTIONS</Text>
+                <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#171614', lineHeight: 1.35, marginTop: 16 }}>从问题到<br />改进方案</Text>
+            </Box>
+            <Text style={{ fontSize: 17, color: '#4A463F', lineHeight: 1.7 }}>四条均为小组建议，依据前文分析与公开信息推断，不涉及企业内部数据；每条给出可观察的预期收益。</Text>
+        </Box>
+        <Box style={{ flex: 1, paddingLeft: 30, justifyContent: 'space-between' }}>
+            <Image src="assets/future_store.png" style={{ width: '100%', height: 148, objectFit: 'cover' }} />
+            <Box style={{ gap: 9 }}>
+                <Text style={{ fontSize: 17, lineHeight: 1.5 }}><span style={{ fontWeight: 'bold', color: '#D1543A' }}>① 需求感知前移｜</span>现状：预测发生在上架之后；建议：上新前预售 / 试销 + 试衣数据；收益：减少首单盲目性与滞销。</Text>
+                <Text style={{ fontSize: 17, lineHeight: 1.5 }}><span style={{ fontWeight: 'bold', color: '#D1543A' }}>② 一盘货动态调拨｜</span>现状：库存按渠道分散；建议：打通门店仓 / 区域仓 / 电商仓按日调拨；收益：提升售罄率、减少折价。</Text>
+                <Text style={{ fontSize: 17, lineHeight: 1.5 }}><span style={{ fontWeight: 'bold', color: '#D1543A' }}>③ 分级补货与安全库存｜</span>现状：SKU 一刀切；建议：基础款设安全库存、时尚款用产能预留；收益：关键尺码不断货、资金占用下降。</Text>
+                <Text style={{ fontSize: 17, lineHeight: 1.5 }}><span style={{ fontWeight: 'bold', color: '#D1543A' }}>④ 海外区域供应链 + 多式联运｜</span>现状：跨境补货周期长；建议：本地生产 + 区域分仓、海运为主空运应急；收益：补货由周级压到天级。</Text>
+            </Box>
+            <Box style={{ background: '#F7D154', padding: '12px 18px' }}>
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#171614', lineHeight: 1.5 }}>四条其实是同一件事：让预测、库存、补货跑在同一份数据上。</Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>建议与预期收益：小组基于公开信息与合理推断，非企业实际方案</Text>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>20 / 21</Text>
+    </Box>
+</Slide>

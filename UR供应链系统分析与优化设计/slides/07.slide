@@ -1,0 +1,35 @@
+<Slide style={{ width: 1280, height: 720, background: '#F4F1EA', padding: '20px 70px', fontFamily: 'PingFang SC, Helvetica Neue, Arial, sans-serif', color: '#171614' }}>
+    <Box style={{ height: 100, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ width: 4, height: 40, background: '#D1543A' }} />
+        <Text style={{ fontSize: 36, fontWeight: 'bold' }}>上中下游拆解与链条特点</Text>
+        <Box style={{ flex: 1 }} />
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>模块一 / 01</Text>
+    </Box>
+    <Box style={{ height: 540, flexDirection: 'row' }}>
+        <Box style={{ width: 318, background: '#F7D154', borderLeft: '4px solid #D1543A', padding: 32, justifyContent: 'space-between' }}>
+            <Box>
+                <Text style={{ fontSize: 16, letterSpacing: 2, color: '#171614' }}>THREE STAGES</Text>
+                <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#171614', lineHeight: 1.35, marginTop: 18 }}>三段链条<br />一个目标函数</Text>
+            </Box>
+            <Text style={{ fontSize: 18, color: '#4A463F', lineHeight: 1.7 }}>作业模块一要求分别说明上游采购、中游生产仓储与下游销售渠道，并总结这条供应链究竟更强调效率、成本、快速响应还是服务体验。</Text>
+        </Box>
+        <Box style={{ flex: 1, padding: '4px 0 4px 36px', justifyContent: 'space-between' }}>
+            <Box style={{ flexDirection: 'row', gap: 26, alignItems: 'flex-start' }}>
+                <Box style={{ flex: 1, gap: 14 }}>
+                    <Text style={{ fontSize: 19, lineHeight: 1.6 }}><span style={{ fontWeight: 'bold', color: '#D1543A' }}>上游｜</span>严格筛选 OEM 供应商，品控从面料溯源延伸到成衣检测，属于「多供应商 + 前置品控」。</Text>
+                    <Text style={{ fontSize: 19, lineHeight: 1.6 }}><span style={{ fontWeight: 'bold', color: '#D1543A' }}>中游｜</span>设计企划由品牌自营，生产通过协同平台分派；库存集中在总仓与区域分仓，大店同时承担销售与前置库存双重角色。</Text>
+                    <Text style={{ fontSize: 19, lineHeight: 1.6 }}><span style={{ fontWeight: 'bold', color: '#D1543A' }}>下游｜</span>以直营大店为主、少量特许经营为辅；线上线下同款同库存，订单与会员信息打通，海外依托区域分仓与本土仓直发。</Text>
+                </Box>
+                <Image src="assets/garment_factory.png" style={{ width: 286, height: 190, objectFit: 'cover' }} />
+            </Box>
+            <Box style={{ borderTop: '2px solid #D1543A', paddingTop: 14, gap: 8 }}>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#D1543A' }}>特点总结：快速响应 ＞ 成本 ＞ 服务体验</Text>
+                <Text style={{ fontSize: 19, lineHeight: 1.6 }}>和生鲜电商「效率 / 损耗优先」不同，这里宁可多付运费，也要把库存风险压到最低、换来 7 天级补货。（目标函数为小组依据公开信息推断）</Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>UR 供应链系统分析与优化设计 · 小组作业</Text>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>07 / 21</Text>
+    </Box>
+</Slide>

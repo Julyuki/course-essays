@@ -1,0 +1,55 @@
+<Slide style={{ width: 1280, height: 720, background: '#F4F1EA', padding: '20px 70px', fontFamily: 'PingFang SC, Helvetica Neue, Arial, sans-serif', color: '#171614' }}>
+    <Box style={{ height: 100, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ width: 4, height: 40, background: '#D1543A' }} />
+        <Text style={{ fontSize: 36, fontWeight: 'bold' }}>汇报目录</Text>
+        <Box style={{ flex: 1 }} />
+        <Text style={{ fontSize: 14, letterSpacing: 2, color: '#8C877E' }}>CONTENTS</Text>
+    </Box>
+    <Box style={{ height: 540, flexDirection: 'row' }}>
+        <Box style={{ width: 372, background: '#F7D154', borderLeft: '4px solid #D1543A', padding: 38, justifyContent: 'space-between' }}>
+            <Box>
+                <Text style={{ fontSize: 18, fontWeight: 'bold', letterSpacing: 3, color: '#171614' }}>04 CHAPTERS</Text>
+                <Text style={{ fontSize: 46, fontWeight: 'bold', color: '#171614', lineHeight: 1.3, marginTop: 20 }}>从全貌到<br />优化方案</Text>
+            </Box>
+            <Text style={{ fontSize: 18, color: '#4A463F', lineHeight: 1.75 }}>按作业六大模块重组为四章：先看清链条，再拆解需求与网络，随后评估协同、风险与绩效，最后落到可执行的改进建议。</Text>
+        </Box>
+        <Box style={{ flex: 1, padding: '10px 0 10px 44px', justifyContent: 'space-between' }}>
+            <Box style={{ flexDirection: 'row', gap: 20, alignItems: 'flex-start', paddingBottom: 18, borderBottom: '1px solid rgba(140,135,126,0.45)' }}>
+                <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#D1543A', width: 62 }}>01</Text>
+                <Box style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 25, fontWeight: 'bold' }}>认识 UR 与供应链全貌</Text>
+                    <Text style={{ fontSize: 18, color: '#8C877E', marginTop: 7, lineHeight: 1.5 }}>企业概况、产品与市场、供应链结构图、上中下游特点</Text>
+                </Box>
+                <Text style={{ fontSize: 14, color: '#8C877E' }}>P03–P07</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 20, alignItems: 'flex-start', paddingBottom: 18, borderBottom: '1px solid rgba(140,135,126,0.45)' }}>
+                <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#D1543A', width: 62 }}>02</Text>
+                <Box style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 25, fontWeight: 'bold' }}>需求、库存与分销网络</Text>
+                    <Text style={{ fontSize: 18, color: '#8C877E', marginTop: 7, lineHeight: 1.5 }}>需求特征、库存与仓储策略、渠道与 O2O、运输配送评价</Text>
+                </Box>
+                <Text style={{ fontSize: 14, color: '#8C877E' }}>P08–P13</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 20, alignItems: 'flex-start', paddingBottom: 18, borderBottom: '1px solid rgba(140,135,126,0.45)' }}>
+                <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#D1543A', width: 62 }}>03</Text>
+                <Box style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 25, fontWeight: 'bold' }}>协同、风险与绩效评价</Text>
+                    <Text style={{ fontSize: 18, color: '#8C877E', marginTop: 7, lineHeight: 1.5 }}>内外协同机制、三类风险与弹性、物流成本、绩效指标</Text>
+                </Box>
+                <Text style={{ fontSize: 14, color: '#8C877E' }}>P14–P18</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 20, alignItems: 'flex-start' }}>
+                <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#D1543A', width: 62 }}>04</Text>
+                <Box style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 25, fontWeight: 'bold' }}>综合优化建议</Text>
+                    <Text style={{ fontSize: 18, color: '#8C877E', marginTop: 7, lineHeight: 1.5 }}>四条改进方案、预期收益、结论与参考资料</Text>
+                </Box>
+                <Text style={{ fontSize: 14, color: '#8C877E' }}>P19–P21</Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>UR 供应链系统分析与优化设计 · 小组作业</Text>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>02 / 21</Text>
+    </Box>
+</Slide>

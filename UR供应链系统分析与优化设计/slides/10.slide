@@ -1,0 +1,31 @@
+<Slide style={{ width: 1280, height: 720, background: '#F4F1EA', padding: '20px 70px', fontFamily: 'PingFang SC, Helvetica Neue, Arial, sans-serif', color: '#171614' }}>
+    <Box style={{ height: 100, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ width: 4, height: 40, background: '#D1543A' }} />
+        <Text style={{ fontSize: 36, fontWeight: 'bold' }}>库存策略：用「时间弹性」替代「库存冗余」</Text>
+        <Box style={{ flex: 1 }} />
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>模块二 / 02</Text>
+    </Box>
+    <Box style={{ height: 540, flexDirection: 'row', gap: 0 }}>
+        <Box style={{ width: 690, paddingRight: 40, justifyContent: 'space-between' }}>
+            <Box>
+                <Text style={{ fontSize: 17, letterSpacing: 2, color: '#8C877E' }}>小单快反 · 返单时效</Text>
+                <Text style={{ fontSize: 96, fontWeight: 'bold', color: '#D1543A', lineHeight: 1.05, letterSpacing: -3 }}>7 天</Text>
+                <Text style={{ fontSize: 19, lineHeight: 1.6, marginTop: 6 }}>首单小批量试销 → 门店与线上销售数据 → 快速返单（公开报道最短 7 天，数字化体系约 6–10 天）。</Text>
+            </Box>
+            <Box style={{ gap: 8, background: 'rgba(140,135,126,0.16)', padding: 16 }}>
+                <Text style={{ fontSize: 18, lineHeight: 1.5 }}>上市 3 天预测准确率 <span style={{ fontWeight: 'bold', color: '#D1543A' }}>84%+</span>　|　自动排产率 <span style={{ fontWeight: 'bold', color: '#D1543A' }}>95%</span>　|　季末售罄率 <span style={{ fontWeight: 'bold', color: '#D1543A' }}>90%</span></Text>
+                <Text style={{ fontSize: 18, lineHeight: 1.55 }}>分类管理（小组推断）：爆款高频补货、平销款按门店标签配货、滞销款跨店调拨与折价；基础款设安全库存，时尚款用「产能预留 + 快反」代替库存缓冲。</Text>
+            </Box>
+            <Box style={{ borderLeft: '4px solid #D1543A', paddingLeft: 18 }}>
+                <Text style={{ fontSize: 19, lineHeight: 1.6 }}>用补货速度换库存深度，安全库存只留给确定性最高的基础款。（推断依据：款式生命周期短、SKU 量大）</Text>
+            </Box>
+        </Box>
+        <Box style={{ flex: 1 }}>
+            <Image src="assets/warehouse_racks.png" style={{ width: '100%', height: 540, objectFit: 'cover' }} />
+        </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>资料来源：中国纺织报、新华网公开报道；分类管理与安全库存为小组推断</Text>
+        <Text style={{ fontSize: 14, color: '#8C877E' }}>10 / 21</Text>
+    </Box>
+</Slide>

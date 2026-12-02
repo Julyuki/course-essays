@@ -1,0 +1,13 @@
+<Slide style={{ width: 1280, height: 720, background: '#171614', padding: '20px 70px', fontFamily: 'PingFang SC, Helvetica Neue, Arial, sans-serif', color: '#F4F1EA' }}>
+    <Box style={{ height: '100%', flexDirection: 'row' }}>
+        <Box style={{ width: 620, justifyContent: 'center', paddingRight: 40 }}>
+            <Text style={{ fontSize: 104, fontWeight: 'bold', color: '#F7D154', lineHeight: 1.0, letterSpacing: -3 }}>03</Text>
+            <Text style={{ fontSize: 56, fontWeight: 'bold', fontFamily: 'Songti SC, Georgia, serif', lineHeight: 1.3, marginTop: 20 }}>协同、风险与绩效评价</Text>
+            <Text style={{ fontSize: 22, marginTop: 26, opacity: 0.82 }}>模块四 + 模块五　|　P14–P18</Text>
+            <Box style={{ width: 120, height: 3, background: '#D1543A', marginTop: 34 }} />
+        </Box>
+        <Box style={{ flex: 1 }}>
+            <Image src="assets/control_tower.png" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        </Box>
+    </Box>
+</Slide>
