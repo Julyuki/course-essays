@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上市公司高管数字化背景 · 描述性统计图与综试区政策虚拟变量</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"
+        onerror="this.onerror=null;this.src='https://unpkg.com/echarts@5/dist/echarts.min.js'"></script>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --line:#e4e7ec; --soft:#f1f4f8;
+    --text:#1c2431; --muted:#6b7686; --brand:#1f4e79; --brand2:#3b7bbf;
+    --red:#c8342a; --green:#159c5a; --amber:#b26a00;
+    --warnbg:#fff3f1; --warnline:#ffc9c2; --warntx:#9c1c14;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;padding:30px 18px 70px;background:var(--bg);color:var(--text);
+       font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+       -webkit-font-smoothing:antialiased;line-height:1.6;}
+  .wrap{max-width:1080px;margin:0 auto;}
+  h1{font-size:24px;margin:0 0 6px;letter-spacing:.2px;}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:18px;}
+  h2{font-size:18px;margin:0 0 4px;}
+  h3{font-size:14px;margin:22px 0 10px;color:var(--brand);}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:12px;color:var(--muted);}
+  .chip b{color:var(--brand);font-weight:600;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px;}
+  .card .note{color:var(--muted);font-size:12.5px;margin:2px 0 14px;}
+  .banner{background:var(--warnbg);border:1px solid var(--warnline);border-left:4px solid var(--red);
+          border-radius:8px;padding:14px 16px;margin-bottom:18px;color:var(--warntx);font-size:13px;}
+  .banner b{font-size:14px;}
+  .banner ul{margin:8px 0 0;padding-left:20px;}
+  .banner li{margin:3px 0;}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 22px;}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;}
+  .stat .k{font-size:12px;color:var(--muted);}
+  .stat .v{font-size:23px;font-weight:600;color:var(--brand);margin-top:4px;}
+  .stat .u{font-size:11px;color:var(--muted);}
+  .chart{width:100%;height:390px;}
+  .chart.sm{height:320px;}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 8px;}
+  button{font:inherit;font-size:12.5px;padding:6px 12px;border-radius:6px;border:1px solid var(--line);
+         background:#fff;color:var(--text);cursor:pointer;}
+  button:hover{border-color:var(--brand2);color:var(--brand);}
+  button.primary{background:var(--brand);border-color:var(--brand);color:#fff;}
+  button.primary:hover{background:#2a6296;color:#fff;}
+  .badge{font-size:12px;padding:4px 10px;border-radius:14px;background:var(--warnbg);color:var(--warntx);border:1px solid var(--warnline);}
+  .badge.ok{background:#eaf7f0;color:var(--green);border-color:#b7e4c9;}
+  .tblwrap{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:10px;}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;}
+  th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;white-space:nowrap;}
+  th{background:var(--soft);color:var(--brand);font-weight:600;position:sticky;top:0;z-index:1;}
+  tr:hover td{background:#fafbfd;}
+  td input{width:100%;border:1px solid transparent;background:transparent;font:inherit;font-size:12.5px;
+           padding:3px 4px;border-radius:4px;color:var(--text);}
+  td input:focus{outline:none;border-color:var(--brand2);background:#fff;}
+  code,pre{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12px;}
+  pre{background:#1e2a38;color:#dce6f2;border-radius:8px;padding:14px 16px;overflow:auto;line-height:1.55;margin:8px 0 0;}
+  pre .c{color:#8fa6bf;}
+  a{color:var(--brand2);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .srcline{font-size:12px;color:var(--muted);margin-top:10px;}
+  .foot{color:var(--muted);font-size:12px;text-align:center;margin-top:26px;}
+  .cdnerr{display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:13px;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:820px){.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+  .kv{font-size:13px;color:var(--text);}
+  .kv b{color:var(--brand);}
+  .filterbox{display:flex;gap:8px;align-items:center;margin:10px 0;}
+  .filterbox input{padding:7px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:12.5px;width:230px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>上市公司高管数字化背景 · 描述性统计图</h1>
+<div class="sub">图 1 时间趋势折线图 ｜ 附：跨境电商综合试验区政策虚拟变量（DID）构建结果 · 齐玥 3248911201 · 2026-12-02</div>
+
+<div class="chips">
+  <span class="chip">报告样本区间 <b>2001—2024</b></span>
+  <span class="chip">公司—年度观测 <b>59,241</b></span>
+  <span class="chip">上市公司 <b>5,271</b> 家</span>
+  <span class="chip">综试区批复 <b>8 批</b></span>
+  <span class="chip">批复地区 <b>181</b> 个</span>
+</div>
+
+<div class="banner">
+  <b>⚠️ 关于图 1 的数据：本机没有找到「高管数字化背景」这个变量，请勿把下图当作真实统计结果。</b>
+  <ul>
+    <li>《上市公司控制变量实证分析报告.docx》里的表 1 只有 <b>37 个控制变量</b>（ROA、Size、Lev、Top1…），没有高管特征类变量；</li>
+    <li>工作区 <code>analysis_results.json</code> 显示原数据共 45 列，同样不含该变量；桌面原始 <code>.dta</code> 只剩一个 <code>~$</code> 锁文件，主体数据已不在本机；</li>
+    <li>因此图 1 目前用<b>示意数据</b>演示图表样式（图上带水印）。把你按年汇总的真实结果粘贴到下方表格、或导入 CSV，图表会立即重绘并去掉水印；</li>
+    <li>图 2、图 3 及全部政策名单、DID 面板均为<b>真实公开数据</b>，来源为国务院批复原文（中国政府网）。</li>
+  </ul>
+</div>
+
+<!-- ============ 图 1 ============ -->
+<div class="card">
+  <h2>图 1　高管数字化背景是否随时间越来越多（折线图）</h2>
+  <div class="note">三条口径同时看：①拥有数字化背景高管的公司占比 ②数字化背景高管占全部高管的比例 ③公司层面高管数字化背景均值（右轴）。把任一指标按年求均值/占比后连成线，即可回答「是否越来越多」。</div>
+  <div class="toolbar">
+    <span class="badge" id="srcBadge">当前：示意数据 · 非真实统计结果</span>
+    <button class="primary" id="btnApply">应用表格数据重绘</button>
+    <button id="btnCsv">导入 CSV</button>
+    <button id="btnExport">导出当前数据 CSV</button>
+    <button id="btnPng">下载图表 PNG</button>
+    <button id="btnReset">恢复示意数据</button>
+    <input type="file" id="fileCsv" accept=".csv,text/csv" style="display:none">
+  </div>
+  <div id="chart1" class="chart"></div>
+
+  <h3>可编辑数据表（改完点「应用表格数据重绘」）</h3>
+  <div class="tblwrap" id="editWrap"></div>
+
+  <h3>怎么生成真实数据（Stata / Python）</h3>
+  <pre><span class="c">* Stata：假设高管数字化背景在个人—年份层面为 0/1 变量 digibg</span>
+<span class="c">* 1) 公司层面均值 + 是否拥有此类高管 + 高管中此类人员占比</span>
+egen firm_mean = mean(digibg), by(stkcd year)
+egen has_digi = max(digibg), by(stkcd year)
+egen exec_ratio = mean(digibg), by(stkcd year)
+<span class="c">* 2) 按年份汇总（去重到公司—年度后）</span>
+preserve
+  duplicates drop stkcd year, force
+  collapse (mean) mean=firm_mean firm_ratio=has_digi exec_ratio=exec_ratio ///
+           (count) n=stkcd, by(year)
+  list year mean firm_ratio exec_ratio n
+  export delimited using "高管数字化背景_年度汇总.csv", replace
+restore</pre>
+  <pre><span class="c"># Python / pandas 等价写法</span>
+df = pd.read_stata("公司面板.dta")
+firm = df.groupby(["stkcd","year"]).agg(
+    mean=("digibg","mean"), has=("digibg","max")).reset_index()
+annual = firm.groupby("year").agg(
+    高管数字化背景均值=("mean","mean"),
+    有数字化背景高管的公司占比=("has","mean"),
+    样本公司数=("stkcd","count"))
+annual["有数字化背景高管的公司占比"] *= 100
+annual.to_csv("高管数字化背景_年度汇总.csv", encoding="utf-8-sig")</pre>
+</div>
+
+<!-- ============ 图 2 ============ -->
+<div class="stats">
+  <div class="stat"><div class="k">国务院批复批次</div><div class="v">8</div><div class="u">2015 / 2016 / 2018 / 2019 / 2020 / 2022×2 / 2025</div></div>
+  <div class="stat"><div class="k">批复地区（含海南全岛）</div><div class="v">181</div><div class="u">截至 2026-12-02，未检索到第九批</div></div>
+  <div class="stat"><div class="k">归并后地级行政区</div><div class="v">193</div><div class="u">县级市 / 新区并入所属地级行政区</div></div>
+  <div class="stat"><div class="k">政策虚拟变量 did</div><div class="v">1</div><div class="u">城市当年已处于综试区覆盖下</div></div>
+</div>
+
+<div class="card">
+  <h2>图 2　跨境电商综试区试点推进（真实数据）</h2>
+  <div class="note">柱＝当年新获批地区数，折线＝累计获批地区数。可直观看到政策是分批、错峰铺开的，这正是多期 DID（staggered DID）识别所需的时间变异。</div>
+  <div id="chart2" class="chart"></div>
+  <div class="srcline">数据来源：国务院批复原文（中国政府网 www.gov.cn），8 份国函；批复日期以成文日期为准。</div>
+</div>
+
+<div class="two">
+  <div class="card">
+    <h2>图 3　各批次获批地区数</h2>
+    <div class="note">2022 年内有第六、第七两批共 60 个地区，是扩围最快的一年。</div>
+    <div id="chart3" class="chart sm"></div>
+  </div>
+  <div class="card">
+    <h2>政策虚拟变量定义</h2>
+    <div class="kv">
+      <p><b>treat<sub>i</sub></b> = 1{城市 i 曾被批准为综试区}，从未获批的城市为 0（对照组）。</p>
+      <p><b>post<sub>it</sub></b> = 1{ t ≥ 该城市首次设立年份 }。</p>
+      <p><b>did<sub>it</sub> = treat<sub>i</sub> × post<sub>it</sub></b>，即「该城市在该年已处于政策覆盖下」，也是常写的 <code>policy</code> / <code>DID</code> 变量。</p>
+      <p>回归式：<code>Y<sub>it</sub> = α + β·did<sub>it</sub> + γ·X<sub>it</sub> + μ<sub>i</sub> + λ<sub>t</sub> + ε<sub>it</sub></code></p>
+      <p style="color:var(--muted);font-size:12px">X 可直接使用报告里的 Size、Lev、Growth、Cashflow、Top1 等控制变量；标准误按公司层面聚类。</p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>表　八批国务院批复一览</h2>
+  <div class="tblwrap" style="max-height:none">
+    <table id="batchTbl">
+      <thead><tr><th>批次</th><th>设立年份</th><th>批复日期</th><th>公开日期</th><th>批复文号</th><th>本批地区数</th><th>原文</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2>综试区地区名单（181 条，可检索）</h2>
+  <div class="filterbox"><input id="q" placeholder="输入城市 / 省份 / 批次，如 义乌、浙江、2022"><span class="note" id="cnt" style="margin:0"></span></div>
+  <div class="tblwrap">
+    <table id="regionTbl">
+      <thead><tr><th>批复地区</th><th>省份</th><th>批次</th><th>设立年份</th><th>归并地级行政区</th><th>撤销年份</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2>口径说明与注意事项</h2>
+  <div class="kv">
+    <p><b>1. 设立年份取批复成文年份。</b>例如第四批国函〔2019〕137 号成文于 2019-12-15、公开于 2019-12-24，DID 的 post 从 2019 年起取 1；若课程要求按「公开/实施」年份，把 <code>设立年份</code> +1 即可，脚本里改一个数字就能重跑。</p>
+    <p><b>2. 海南全岛与撤销。</b>国函〔2025〕40 号批准海南全岛（覆盖省内 19 个市县）及 15 个城市（地区），同时撤销海口、三亚、阿拉山口三个市级综试区。由于海南全岛、博尔塔拉蒙古自治州在同批已覆盖这些地方，实证上处理状态是连续的，本表按连续处理编码；名单里保留了「撤销年份」列供你按严格口径另行处理。</p>
+    <p><b>3. 县级市 / 新区归并。</b>义乌→金华、珲春与延吉→延边州、绥芬河→牡丹江、满洲里→呼伦贝尔、二连浩特→锡林郭勒盟、同江→佳木斯、雄安新区→保定、阿拉山口→博尔塔拉州。归并后取<b>最早</b>设立年份（如金华 2018、保定 2020、博州 2022）。</p>
+    <p><b>4. 对照组。</b>本表只含处理组；把从未获批的地级市全部年份补 <code>treat=0, post=0, did=0</code> 合并即可。<code>merge m:1 city_key year</code> 后 <code>_merge==1</code> 的城市就是对照组。</p>
+    <p><b>5. 不要混淆的政策。</b>2020 年 1 月商务部等六部门「扩大跨境电商零售进口试点」（50 城 + 海南全岛）是另一项政策，与综试区设立批次不同，本表未纳入。</p>
+    <p><b>6. 数据来源。</b>全部来自中国政府网国务院批复原文，链接见上表；检索日 2026-12-02。第八批（国函〔2025〕40 号，2025-04-22）之后未检索到新批复。</p>
+  </div>
+  <h3>本目录文件清单</h3>
+  <div class="kv" style="font-size:12.5px;color:var(--muted)">
+    构建政策虚拟变量.py（可复现脚本）｜ 跨境电商综试区_政策虚拟变量.xlsx（5 个工作表）｜
+    01_批次汇总.csv ｜ 02_综试区地区名单.csv ｜ 03_批复地区_年份_DID.csv ｜
+    04_地级行政区_年份_DID.csv ｜ 04b_地级年份_DID_英文表头.csv ｜
+    构建政策虚拟变量.do（Stata 合并示例）｜ 高管数字化背景_年度汇总_模板.csv ｜ chart_data.json
+  </div>
+</div>
+
+<div class="foot">本页面由公开政策文件整理生成；图 1 示意数据仅用于演示图表样式，不构成任何实证结论。</div>
+</div>
+
+<script>
+const DATA = {
+ "demo": [
+  [
+   2001,
+   2.1,
+   0.8,
+   0.021
+  ],
+  [
+   2002,
+   2.45,
+   0.93,
+   0.0261
+  ],
+  [
+   2003,
+   3.0,
+   1.17,
+   0.0335
+  ],
+  [
+   2004,
+   3.65,
+   1.46,
+   0.0421
+  ],
+  [
+   2005,
+   4.39,
+   1.8,
+   0.0517
+  ],
+  [
+   2006,
+   5.2,
+   2.18,
+   0.062
+  ],
+  [
+   2007,
+   6.06,
+   2.6,
+   0.0729
+  ],
+  [
+   2008,
+   6.98,
+   3.05,
+   0.0845
+  ],
+  [
+   2009,
+   7.94,
+   3.52,
+   0.0965
+  ],
+  [
+   2010,
+   8.95,
+   4.03,
+   0.109
+  ],
+  [
+   2011,
+   9.99,
+   4.57,
+   0.1219
+  ],
+  [
+   2012,
+   11.08,
+   5.12,
+   0.1352
+  ],
+  [
+   2013,
+   12.2,
+   5.71,
+   0.1489
+  ],
+  [
+   2014,
+   13.35,
+   6.31,
+   0.1629
+  ],
+  [
+   2015,
+   14.53,
+   6.93,
+   0.1773
+  ],
+  [
+   2016,
+   15.75,
+   7.58,
+   0.192
+  ],
+  [
+   2017,
+   16.99,
+   8.24,
+   0.2069
+  ],
+  [
+   2018,
+   18.26,
+   8.93,
+   0.2222
+  ],
+  [
+   2019,
+   19.55,
+   9.63,
+   0.2377
+  ],
+  [
+   2020,
+   20.88,
+   10.35,
+   0.2535
+  ],
+  [
+   2021,
+   22.22,
+   11.09,
+   0.2695
+  ],
+  [
+   2022,
+   23.59,
+   11.84,
+   0.2858
+  ],
+  [
+   2023,
+   24.98,
+   12.61,
+   0.3023
+  ],
+  [
+   2024,
+   26.4,
+   13.4,
+   0.319
+  ]
+ ],
+ "years": [
+  2000,
+  2001,
+  2002,
+  2003,
+  2004,
+  2005,
+  2006,
+  2007,
+  2008,
+  2009,
+  2010,
+  2011,
+  2012,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "batches": [
+  {
+   "no": 1,
+   "year": 2015,
+   "approve": "2015-03-07",
+   "publish": "2015-03-12",
+   "doc": "国函〔2015〕44号",
+   "title": "同意设立中国（杭州）跨境电子商务综合试验区",
+   "n": 1,
+   "url": "https://www.gov.cn/gongbao/content/2015/content_2838169.htm"
+  },
+  {
+   "no": 2,
+   "year": 2016,
+   "approve": "2016-01-12",
+   "publish": "2016-01-15",
+   "doc": "国函〔2016〕17号",
+   "title": "同意在天津等12个城市设立跨境电子商务综合试验区",
+   "n": 12,
+   "url": "https://www.gov.cn/gongbao/content/2016/content_5036277.htm"
+  },
+  {
+   "no": 3,
+   "year": 2018,
+   "approve": "2018-07-24",
+   "publish": "2018-08-07",
+   "doc": "国函〔2018〕93号",
+   "title": "同意在北京等22个城市设立跨境电子商务综合试验区",
+   "n": 22,
+   "url": "https://www.gov.cn/gongbao/content/2018/content_5313925.htm"
+  },
+  {
+   "no": 4,
+   "year": 2019,
+   "approve": "2019-12-15",
+   "publish": "2019-12-24",
+   "doc": "国函〔2019〕137号",
+   "title": "同意在石家庄等24个城市设立跨境电子商务综合试验区",
+   "n": 24,
+   "url": "https://www.gov.cn/zhengce/zhengceku/2019-12/24/content_5463598.htm"
+  },
+  {
+   "no": 5,
+   "year": 2020,
+   "approve": "2020-04-27",
+   "publish": "2020-05-06",
+   "doc": "国函〔2020〕47号",
+   "title": "同意在雄安新区等46个城市和地区设立跨境电子商务综合试验区",
+   "n": 46,
+   "url": "https://www.gov.cn/gongbao/content/2020/content_5512540.htm"
+  },
+  {
+   "no": 6,
+   "year": 2022,
+   "approve": "2022-01-22",
+   "publish": "2022-02-08",
+   "doc": "国函〔2022〕8号",
+   "title": "同意在鄂尔多斯等27个城市和地区设立跨境电子商务综合试验区",
+   "n": 27,
+   "url": "https://www.gov.cn/gongbao/content/2022/content_5675951.htm"
+  },
+  {
+   "no": 7,
+   "year": 2022,
+   "approve": "2022-11-14",
+   "publish": "2022-11-24",
+   "doc": "国函〔2022〕126号",
+   "title": "同意在廊坊等33个城市和地区设立跨境电子商务综合试验区",
+   "n": 33,
+   "url": "https://www.gov.cn/zhengce/zhengceku/2022-11/24/content_5728554.htm"
+  },
+  {
+   "no": 8,
+   "year": 2025,
+   "approve": "2025-04-22",
+   "publish": "2025-04-25",
+   "doc": "国函〔2025〕40号",
+   "title": "同意在海南全岛和秦皇岛等15个城市（地区）设立跨境电子商务综合试验区",
+   "n": 16,
+   "url": "https://www.gov.cn/zhengce/content/202504/content_7020994.htm"
+  }
+ ],
+ "new_by_year": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  12,
+  0,
+  22,
+  24,
+  46,
+  0,
+  60,
+  0,
+  0,
+  16
+ ],
+ "cum": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  13,
+  13,
+  35,
+  59,
+  105,
+  105,
+  165,
+  165,
+  165,
+  181
+ ],
+ "total_regions": 181,
+ "total_pref": 193,
+ "region_list": [
+  [
+   "杭州市",
+   "浙江省",
+   1,
+   2015,
+   "杭州市",
+   ""
+  ],
+  [
+   "天津市",
+   "天津市",
+   2,
+   2016,
+   "天津市",
+   ""
+  ],
+  [
+   "上海市",
+   "上海市",
+   2,
+   2016,
+   "上海市",
+   ""
+  ],
+  [
+   "重庆市",
+   "重庆市",
+   2,
+   2016,
+   "重庆市",
+   ""
+  ],
+  [
+   "合肥市",
+   "安徽省",
+   2,
+   2016,
+   "合肥市",
+   ""
+  ],
+  [
+   "郑州市",
+   "河南省",
+   2,
+   2016,
+   "郑州市",
+   ""
+  ],
+  [
+   "广州市",
+   "广东省",
+   2,
+   2016,
+   "广州市",
+   ""
+  ],
+  [
+   "成都市",
+   "四川省",
+   2,
+   2016,
+   "成都市",
+   ""
+  ],
+  [
+   "大连市",
+   "辽宁省",
+   2,
+   2016,
+   "大连市",
+   ""
+  ],
+  [
+   "宁波市",
+   "浙江省",
+   2,
+   2016,
+   "宁波市",
+   ""
+  ],
+  [
+   "青岛市",
+   "山东省",
+   2,
+   2016,
+   "青岛市",
+   ""
+  ],
+  [
+   "深圳市",
+   "广东省",
+   2,
+   2016,
+   "深圳市",
+   ""
+  ],
+  [
+   "苏州市",
+   "江苏省",
+   2,
+   2016,
+   "苏州市",
+   ""
+  ],
+  [
+   "北京市",
+   "北京市",
+   3,
+   2018,
+   "北京市",
+   ""
+  ],
+  [
+   "呼和浩特市",
+   "内蒙古自治区",
+   3,
+   2018,
+   "呼和浩特市",
+   ""
+  ],
+  [
+   "沈阳市",
+   "辽宁省",
+   3,
+   2018,
+   "沈阳市",
+   ""
+  ],
+  [
+   "长春市",
+   "吉林省",
+   3,
+   2018,
+   "长春市",
+   ""
+  ],
+  [
+   "哈尔滨市",
+   "黑龙江省",
+   3,
+   2018,
+   "哈尔滨市",
+   ""
+  ],
+  [
+   "南京市",
+   "江苏省",
+   3,
+   2018,
+   "南京市",
+   ""
+  ],
+  [
+   "南昌市",
+   "江西省",
+   3,
+   2018,
+   "南昌市",
+   ""
+  ],
+  [
+   "武汉市",
+   "湖北省",
+   3,
+   2018,
+   "武汉市",
+   ""
+  ],
+  [
+   "长沙市",
+   "湖南省",
+   3,
+   2018,
+   "长沙市",
+   ""
+  ],
+  [
+   "南宁市",
+   "广西壮族自治区",
+   3,
+   2018,
+   "南宁市",
+   ""
+  ],
+  [
+   "海口市",
+   "海南省",
+   3,
+   2018,
+   "海口市",
+   2025
+  ],
+  [
+   "贵阳市",
+   "贵州省",
+   3,
+   2018,
+   "贵阳市",
+   ""
+  ],
+  [
+   "昆明市",
+   "云南省",
+   3,
+   2018,
+   "昆明市",
+   ""
+  ],
+  [
+   "西安市",
+   "陕西省",
+   3,
+   2018,
+   "西安市",
+   ""
+  ],
+  [
+   "兰州市",
+   "甘肃省",
+   3,
+   2018,
+   "兰州市",
+   ""
+  ],
+  [
+   "厦门市",
+   "福建省",
+   3,
+   2018,
+   "厦门市",
+   ""
+  ],
+  [
+   "唐山市",
+   "河北省",
+   3,
+   2018,
+   "唐山市",
+   ""
+  ],
+  [
+   "无锡市",
+   "江苏省",
+   3,
+   2018,
+   "无锡市",
+   ""
+  ],
+  [
+   "威海市",
+   "山东省",
+   3,
+   2018,
+   "威海市",
+   ""
+  ],
+  [
+   "珠海市",
+   "广东省",
+   3,
+   2018,
+   "珠海市",
+   ""
+  ],
+  [
+   "东莞市",
+   "广东省",
+   3,
+   2018,
+   "东莞市",
+   ""
+  ],
+  [
+   "义乌市",
+   "浙江省",
+   3,
+   2018,
+   "金华市",
+   ""
+  ],
+  [
+   "石家庄市",
+   "河北省",
+   4,
+   2019,
+   "石家庄市",
+   ""
+  ],
+  [
+   "太原市",
+   "山西省",
+   4,
+   2019,
+   "太原市",
+   ""
+  ],
+  [
+   "赤峰市",
+   "内蒙古自治区",
+   4,
+   2019,
+   "赤峰市",
+   ""
+  ],
+  [
+   "抚顺市",
+   "辽宁省",
+   4,
+   2019,
+   "抚顺市",
+   ""
+  ],
+  [
+   "珲春市",
+   "吉林省",
+   4,
+   2019,
+   "延边朝鲜族自治州",
+   ""
+  ],
+  [
+   "绥芬河市",
+   "黑龙江省",
+   4,
+   2019,
+   "牡丹江市",
+   ""
+  ],
+  [
+   "徐州市",
+   "江苏省",
+   4,
+   2019,
+   "徐州市",
+   ""
+  ],
+  [
+   "南通市",
+   "江苏省",
+   4,
+   2019,
+   "南通市",
+   ""
+  ],
+  [
+   "温州市",
+   "浙江省",
+   4,
+   2019,
+   "温州市",
+   ""
+  ],
+  [
+   "绍兴市",
+   "浙江省",
+   4,
+   2019,
+   "绍兴市",
+   ""
+  ],
+  [
+   "芜湖市",
+   "安徽省",
+   4,
+   2019,
+   "芜湖市",
+   ""
+  ],
+  [
+   "福州市",
+   "福建省",
+   4,
+   2019,
+   "福州市",
+   ""
+  ],
+  [
+   "泉州市",
+   "福建省",
+   4,
+   2019,
+   "泉州市",
+   ""
+  ],
+  [
+   "赣州市",
+   "江西省",
+   4,
+   2019,
+   "赣州市",
+   ""
+  ],
+  [
+   "济南市",
+   "山东省",
+   4,
+   2019,
+   "济南市",
+   ""
+  ],
+  [
+   "烟台市",
+   "山东省",
+   4,
+   2019,
+   "烟台市",
+   ""
+  ],
+  [
+   "洛阳市",
+   "河南省",
+   4,
+   2019,
+   "洛阳市",
+   ""
+  ],
+  [
+   "黄石市",
+   "湖北省",
+   4,
+   2019,
+   "黄石市",
+   ""
+  ],
+  [
+   "岳阳市",
+   "湖南省",
+   4,
+   2019,
+   "岳阳市",
+   ""
+  ],
+  [
+   "汕头市",
+   "广东省",
+   4,
+   2019,
+   "汕头市",
+   ""
+  ],
+  [
+   "佛山市",
+   "广东省",
+   4,
+   2019,
+   "佛山市",
+   ""
+  ],
+  [
+   "泸州市",
+   "四川省",
+   4,
+   2019,
+   "泸州市",
+   ""
+  ],
+  [
+   "海东市",
+   "青海省",
+   4,
+   2019,
+   "海东市",
+   ""
+  ],
+  [
+   "银川市",
+   "宁夏回族自治区",
+   4,
+   2019,
+   "银川市",
+   ""
+  ],
+  [
+   "雄安新区",
+   "河北省",
+   5,
+   2020,
+   "保定市",
+   ""
+  ],
+  [
+   "大同市",
+   "山西省",
+   5,
+   2020,
+   "大同市",
+   ""
+  ],
+  [
+   "满洲里市",
+   "内蒙古自治区",
+   5,
+   2020,
+   "呼伦贝尔市",
+   ""
+  ],
+  [
+   "营口市",
+   "辽宁省",
+   5,
+   2020,
+   "营口市",
+   ""
+  ],
+  [
+   "盘锦市",
+   "辽宁省",
+   5,
+   2020,
+   "盘锦市",
+   ""
+  ],
+  [
+   "吉林市",
+   "吉林省",
+   5,
+   2020,
+   "吉林市",
+   ""
+  ],
+  [
+   "黑河市",
+   "黑龙江省",
+   5,
+   2020,
+   "黑河市",
+   ""
+  ],
+  [
+   "常州市",
+   "江苏省",
+   5,
+   2020,
+   "常州市",
+   ""
+  ],
+  [
+   "连云港市",
+   "江苏省",
+   5,
+   2020,
+   "连云港市",
+   ""
+  ],
+  [
+   "淮安市",
+   "江苏省",
+   5,
+   2020,
+   "淮安市",
+   ""
+  ],
+  [
+   "盐城市",
+   "江苏省",
+   5,
+   2020,
+   "盐城市",
+   ""
+  ],
+  [
+   "宿迁市",
+   "江苏省",
+   5,
+   2020,
+   "宿迁市",
+   ""
+  ],
+  [
+   "湖州市",
+   "浙江省",
+   5,
+   2020,
+   "湖州市",
+   ""
+  ],
+  [
+   "嘉兴市",
+   "浙江省",
+   5,
+   2020,
+   "嘉兴市",
+   ""
+  ],
+  [
+   "衢州市",
+   "浙江省",
+   5,
+   2020,
+   "衢州市",
+   ""
+  ],
+  [
+   "台州市",
+   "浙江省",
+   5,
+   2020,
+   "台州市",
+   ""
+  ],
+  [
+   "丽水市",
+   "浙江省",
+   5,
+   2020,
+   "丽水市",
+   ""
+  ],
+  [
+   "安庆市",
+   "安徽省",
+   5,
+   2020,
+   "安庆市",
+   ""
+  ],
+  [
+   "漳州市",
+   "福建省",
+   5,
+   2020,
+   "漳州市",
+   ""
+  ],
+  [
+   "莆田市",
+   "福建省",
+   5,
+   2020,
+   "莆田市",
+   ""
+  ],
+  [
+   "龙岩市",
+   "福建省",
+   5,
+   2020,
+   "龙岩市",
+   ""
+  ],
+  [
+   "九江市",
+   "江西省",
+   5,
+   2020,
+   "九江市",
+   ""
+  ],
+  [
+   "东营市",
+   "山东省",
+   5,
+   2020,
+   "东营市",
+   ""
+  ],
+  [
+   "潍坊市",
+   "山东省",
+   5,
+   2020,
+   "潍坊市",
+   ""
+  ],
+  [
+   "临沂市",
+   "山东省",
+   5,
+   2020,
+   "临沂市",
+   ""
+  ],
+  [
+   "南阳市",
+   "河南省",
+   5,
+   2020,
+   "南阳市",
+   ""
+  ],
+  [
+   "宜昌市",
+   "湖北省",
+   5,
+   2020,
+   "宜昌市",
+   ""
+  ],
+  [
+   "湘潭市",
+   "湖南省",
+   5,
+   2020,
+   "湘潭市",
+   ""
+  ],
+  [
+   "郴州市",
+   "湖南省",
+   5,
+   2020,
+   "郴州市",
+   ""
+  ],
+  [
+   "梅州市",
+   "广东省",
+   5,
+   2020,
+   "梅州市",
+   ""
+  ],
+  [
+   "惠州市",
+   "广东省",
+   5,
+   2020,
+   "惠州市",
+   ""
+  ],
+  [
+   "中山市",
+   "广东省",
+   5,
+   2020,
+   "中山市",
+   ""
+  ],
+  [
+   "江门市",
+   "广东省",
+   5,
+   2020,
+   "江门市",
+   ""
+  ],
+  [
+   "湛江市",
+   "广东省",
+   5,
+   2020,
+   "湛江市",
+   ""
+  ],
+  [
+   "茂名市",
+   "广东省",
+   5,
+   2020,
+   "茂名市",
+   ""
+  ],
+  [
+   "肇庆市",
+   "广东省",
+   5,
+   2020,
+   "肇庆市",
+   ""
+  ],
+  [
+   "崇左市",
+   "广西壮族自治区",
+   5,
+   2020,
+   "崇左市",
+   ""
+  ],
+  [
+   "三亚市",
+   "海南省",
+   5,
+   2020,
+   "三亚市",
+   2025
+  ],
+  [
+   "德阳市",
+   "四川省",
+   5,
+   2020,
+   "德阳市",
+   ""
+  ],
+  [
+   "绵阳市",
+   "四川省",
+   5,
+   2020,
+   "绵阳市",
+   ""
+  ],
+  [
+   "遵义市",
+   "贵州省",
+   5,
+   2020,
+   "遵义市",
+   ""
+  ],
+  [
+   "德宏傣族景颇族自治州",
+   "云南省",
+   5,
+   2020,
+   "德宏傣族景颇族自治州",
+   ""
+  ],
+  [
+   "延安市",
+   "陕西省",
+   5,
+   2020,
+   "延安市",
+   ""
+  ],
+  [
+   "天水市",
+   "甘肃省",
+   5,
+   2020,
+   "天水市",
+   ""
+  ],
+  [
+   "西宁市",
+   "青海省",
+   5,
+   2020,
+   "西宁市",
+   ""
+  ],
+  [
+   "乌鲁木齐市",
+   "新疆维吾尔自治区",
+   5,
+   2020,
+   "乌鲁木齐市",
+   ""
+  ],
+  [
+   "鄂尔多斯市",
+   "内蒙古自治区",
+   6,
+   2022,
+   "鄂尔多斯市",
+   ""
+  ],
+  [
+   "扬州市",
+   "江苏省",
+   6,
+   2022,
+   "扬州市",
+   ""
+  ],
+  [
+   "镇江市",
+   "江苏省",
+   6,
+   2022,
+   "镇江市",
+   ""
+  ],
+  [
+   "泰州市",
+   "江苏省",
+   6,
+   2022,
+   "泰州市",
+   ""
+  ],
+  [
+   "金华市",
+   "浙江省",
+   6,
+   2022,
+   "金华市",
+   ""
+  ],
+  [
+   "舟山市",
+   "浙江省",
+   6,
+   2022,
+   "舟山市",
+   ""
+  ],
+  [
+   "马鞍山市",
+   "安徽省",
+   6,
+   2022,
+   "马鞍山市",
+   ""
+  ],
+  [
+   "宣城市",
+   "安徽省",
+   6,
+   2022,
+   "宣城市",
+   ""
+  ],
+  [
+   "景德镇市",
+   "江西省",
+   6,
+   2022,
+   "景德镇市",
+   ""
+  ],
+  [
+   "上饶市",
+   "江西省",
+   6,
+   2022,
+   "上饶市",
+   ""
+  ],
+  [
+   "淄博市",
+   "山东省",
+   6,
+   2022,
+   "淄博市",
+   ""
+  ],
+  [
+   "日照市",
+   "山东省",
+   6,
+   2022,
+   "日照市",
+   ""
+  ],
+  [
+   "襄阳市",
+   "湖北省",
+   6,
+   2022,
+   "襄阳市",
+   ""
+  ],
+  [
+   "韶关市",
+   "广东省",
+   6,
+   2022,
+   "韶关市",
+   ""
+  ],
+  [
+   "汕尾市",
+   "广东省",
+   6,
+   2022,
+   "汕尾市",
+   ""
+  ],
+  [
+   "河源市",
+   "广东省",
+   6,
+   2022,
+   "河源市",
+   ""
+  ],
+  [
+   "阳江市",
+   "广东省",
+   6,
+   2022,
+   "阳江市",
+   ""
+  ],
+  [
+   "清远市",
+   "广东省",
+   6,
+   2022,
+   "清远市",
+   ""
+  ],
+  [
+   "潮州市",
+   "广东省",
+   6,
+   2022,
+   "潮州市",
+   ""
+  ],
+  [
+   "揭阳市",
+   "广东省",
+   6,
+   2022,
+   "揭阳市",
+   ""
+  ],
+  [
+   "云浮市",
+   "广东省",
+   6,
+   2022,
+   "云浮市",
+   ""
+  ],
+  [
+   "南充市",
+   "四川省",
+   6,
+   2022,
+   "南充市",
+   ""
+  ],
+  [
+   "眉山市",
+   "四川省",
+   6,
+   2022,
+   "眉山市",
+   ""
+  ],
+  [
+   "红河哈尼族彝族自治州",
+   "云南省",
+   6,
+   2022,
+   "红河哈尼族彝族自治州",
+   ""
+  ],
+  [
+   "宝鸡市",
+   "陕西省",
+   6,
+   2022,
+   "宝鸡市",
+   ""
+  ],
+  [
+   "喀什地区",
+   "新疆维吾尔自治区",
+   6,
+   2022,
+   "喀什地区",
+   ""
+  ],
+  [
+   "阿拉山口市",
+   "新疆维吾尔自治区",
+   6,
+   2022,
+   "博尔塔拉蒙古自治州",
+   2025
+  ],
+  [
+   "廊坊市",
+   "河北省",
+   7,
+   2022,
+   "廊坊市",
+   ""
+  ],
+  [
+   "沧州市",
+   "河北省",
+   7,
+   2022,
+   "沧州市",
+   ""
+  ],
+  [
+   "运城市",
+   "山西省",
+   7,
+   2022,
+   "运城市",
+   ""
+  ],
+  [
+   "包头市",
+   "内蒙古自治区",
+   7,
+   2022,
+   "包头市",
+   ""
+  ],
+  [
+   "鞍山市",
+   "辽宁省",
+   7,
+   2022,
+   "鞍山市",
+   ""
+  ],
+  [
+   "延吉市",
+   "吉林省",
+   7,
+   2022,
+   "延边朝鲜族自治州",
+   ""
+  ],
+  [
+   "同江市",
+   "黑龙江省",
+   7,
+   2022,
+   "佳木斯市",
+   ""
+  ],
+  [
+   "蚌埠市",
+   "安徽省",
+   7,
+   2022,
+   "蚌埠市",
+   ""
+  ],
+  [
+   "南平市",
+   "福建省",
+   7,
+   2022,
+   "南平市",
+   ""
+  ],
+  [
+   "宁德市",
+   "福建省",
+   7,
+   2022,
+   "宁德市",
+   ""
+  ],
+  [
+   "萍乡市",
+   "江西省",
+   7,
+   2022,
+   "萍乡市",
+   ""
+  ],
+  [
+   "新余市",
+   "江西省",
+   7,
+   2022,
+   "新余市",
+   ""
+  ],
+  [
+   "宜春市",
+   "江西省",
+   7,
+   2022,
+   "宜春市",
+   ""
+  ],
+  [
+   "吉安市",
+   "江西省",
+   7,
+   2022,
+   "吉安市",
+   ""
+  ],
+  [
+   "枣庄市",
+   "山东省",
+   7,
+   2022,
+   "枣庄市",
+   ""
+  ],
+  [
+   "济宁市",
+   "山东省",
+   7,
+   2022,
+   "济宁市",
+   ""
+  ],
+  [
+   "泰安市",
+   "山东省",
+   7,
+   2022,
+   "泰安市",
+   ""
+  ],
+  [
+   "德州市",
+   "山东省",
+   7,
+   2022,
+   "德州市",
+   ""
+  ],
+  [
+   "聊城市",
+   "山东省",
+   7,
+   2022,
+   "聊城市",
+   ""
+  ],
+  [
+   "滨州市",
+   "山东省",
+   7,
+   2022,
+   "滨州市",
+   ""
+  ],
+  [
+   "菏泽市",
+   "山东省",
+   7,
+   2022,
+   "菏泽市",
+   ""
+  ],
+  [
+   "焦作市",
+   "河南省",
+   7,
+   2022,
+   "焦作市",
+   ""
+  ],
+  [
+   "许昌市",
+   "河南省",
+   7,
+   2022,
+   "许昌市",
+   ""
+  ],
+  [
+   "衡阳市",
+   "湖南省",
+   7,
+   2022,
+   "衡阳市",
+   ""
+  ],
+  [
+   "株洲市",
+   "湖南省",
+   7,
+   2022,
+   "株洲市",
+   ""
+  ],
+  [
+   "柳州市",
+   "广西壮族自治区",
+   7,
+   2022,
+   "柳州市",
+   ""
+  ],
+  [
+   "贺州市",
+   "广西壮族自治区",
+   7,
+   2022,
+   "贺州市",
+   ""
+  ],
+  [
+   "宜宾市",
+   "四川省",
+   7,
+   2022,
+   "宜宾市",
+   ""
+  ],
+  [
+   "达州市",
+   "四川省",
+   7,
+   2022,
+   "达州市",
+   ""
+  ],
+  [
+   "铜仁市",
+   "贵州省",
+   7,
+   2022,
+   "铜仁市",
+   ""
+  ],
+  [
+   "大理白族自治州",
+   "云南省",
+   7,
+   2022,
+   "大理白族自治州",
+   ""
+  ],
+  [
+   "拉萨市",
+   "西藏自治区",
+   7,
+   2022,
+   "拉萨市",
+   ""
+  ],
+  [
+   "伊犁哈萨克自治州",
+   "新疆维吾尔自治区",
+   7,
+   2022,
+   "伊犁哈萨克自治州",
+   ""
+  ],
+  [
+   "秦皇岛市",
+   "河北省",
+   8,
+   2025,
+   "秦皇岛市",
+   ""
+  ],
+  [
+   "保定市",
+   "河北省",
+   8,
+   2025,
+   "保定市",
+   ""
+  ],
+  [
+   "二连浩特市",
+   "内蒙古自治区",
+   8,
+   2025,
+   "锡林郭勒盟",
+   ""
+  ],
+  [
+   "丹东市",
+   "辽宁省",
+   8,
+   2025,
+   "丹东市",
+   ""
+  ],
+  [
+   "滁州市",
+   "安徽省",
+   8,
+   2025,
+   "滁州市",
+   ""
+  ],
+  [
+   "三明市",
+   "福建省",
+   8,
+   2025,
+   "三明市",
+   ""
+  ],
+  [
+   "开封市",
+   "河南省",
+   8,
+   2025,
+   "开封市",
+   ""
+  ],
+  [
+   "新乡市",
+   "河南省",
+   8,
+   2025,
+   "新乡市",
+   ""
+  ],
+  [
+   "鄂州市",
+   "湖北省",
+   8,
+   2025,
+   "鄂州市",
+   ""
+  ],
+  [
+   "邵阳市",
+   "湖南省",
+   8,
+   2025,
+   "邵阳市",
+   ""
+  ],
+  [
+   "梧州市",
+   "广西壮族自治区",
+   8,
+   2025,
+   "梧州市",
+   ""
+  ],
+  [
+   "北海市",
+   "广西壮族自治区",
+   8,
+   2025,
+   "北海市",
+   ""
+  ],
+  [
+   "防城港市",
+   "广西壮族自治区",
+   8,
+   2025,
+   "防城港市",
+   ""
+  ],
+  [
+   "广安市",
+   "四川省",
+   8,
+   2025,
+   "广安市",
+   ""
+  ],
+  [
+   "博尔塔拉蒙古自治州",
+   "新疆维吾尔自治区",
+   8,
+   2025,
+   "博尔塔拉蒙古自治州",
+   ""
+  ],
+  [
+   "海南全岛",
+   "海南省",
+   8,
+   2025,
+   "海南省（全省覆盖）",
+   ""
+  ]
+ ]
+};
+const BRAND='#1f4e79', RED='#c8342a', GREEN='#159c5a', AMBER='#b26a00';
+const hasEcharts = (typeof echarts !== 'undefined');
+
+/* ---------- 通用 ---------- */
+function axisBase(){return {axisLine:{lineStyle:{color:'#d7dde5'}},axisLabel:{color:'#6b7686',fontSize:11},
+  splitLine:{lineStyle:{color:'#eef1f5'}},nameTextStyle:{color:'#6b7686',fontSize:11}};}
+function emptyChart(id){
+  document.getElementById(id).innerHTML='<div class="cdnerr">图表库未加载（需要联网获取 ECharts）。数据仍可在下表中查看。</div>';
+}
+const charts={};
+function make(id,opt){ if(!hasEcharts){emptyChart(id);return;} const c=echarts.init(document.getElementById(id));c.setOption(opt);charts[id]=c; }
+window.addEventListener('resize',()=>{Object.values(charts).forEach(c=>c&&c.resize());});
+
+/* ---------- 图 1：可替换数据的折线图 ---------- */
+let rows = DATA.demo.map(r=>({year:r[0],firm:r[1],exec:r[2],mean:r[3],n:''}));
+let isDemo = true;
+
+function renderTable(){
+  const h='<table><thead><tr><th style="width:80px">年度</th><th>有数字化背景高管的公司占比(%)</th>'+
+    '<th>数字化背景高管占全部高管比例(%)</th><th>高管数字化背景均值(0/1)</th><th>样本公司数</th></tr></thead><tbody>'+
+    rows.map((r,i)=>`<tr>
+      <td>${r.year}</td>
+      <td><input data-i="${i}" data-k="firm" value="${r.firm}"></td>
+      <td><input data-i="${i}" data-k="exec" value="${r.exec}"></td>
+      <td><input data-i="${i}" data-k="mean" value="${r.mean}"></td>
+      <td><input data-i="${i}" data-k="n" value="${r.n}"></td></tr>`).join('')+'</tbody></table>';
+  document.getElementById('editWrap').innerHTML=h;
+  document.querySelectorAll('#editWrap input').forEach(el=>{
+    el.addEventListener('change',()=>{rows[+el.dataset.i][el.dataset.k]=el.value;});
+  });
+}
+
+function renderChart1(){
+  if(!hasEcharts){emptyChart('chart1');return;}
+  const ys=rows.map(r=>r.year);
+  const g=(k)=>rows.map(r=>{const v=parseFloat(r[k]);return isNaN(v)?null:v;});
+  const opt={
+    animationDuration:600,
+    color:[BRAND,GREEN,AMBER],
+    tooltip:{trigger:'axis',backgroundColor:'#fff',borderColor:'#e4e7ec',textStyle:{color:'#1c2431',fontSize:12},
+      formatter:function(p){let s='<b>'+p[0].axisValue+' 年</b>';p.forEach(x=>{
+        if(x.value===null||x.value===undefined)return;
+        const unit=x.seriesName.indexOf('均值')>=0?'':'%';
+        s+='<br/>'+x.marker+x.seriesName+'：<b>'+x.value+unit+'</b>';});return s;}},
+    legend:{data:['有数字化背景高管的公司占比','数字化背景高管占全部高管比例','高管数字化背景均值(右轴)'],
+      top:4,textStyle:{color:'#6b7686',fontSize:11},itemWidth:16,itemHeight:8},
+    grid:{left:58,right:62,top:52,bottom:44},
+    xAxis:Object.assign(axisBase(),{type:'category',data:ys,name:'年份',
+      axisLabel:{color:'#6b7686',fontSize:11,interval:2}}),
+    yAxis:[Object.assign(axisBase(),{type:'value',name:'占比 (%)',min:0,max:35}),
+           Object.assign(axisBase(),{type:'value',name:'均值 (0–1)',min:0,max:0.4,splitLine:{show:false}})],
+    graphic: isDemo ? [{
+      type:'text',left:'center',top:'middle',rotation:0.38,
+      style:{text:'示意数据 · 非真实统计结果',fill:'rgba(200,52,42,0.13)',fontSize:34,fontWeight:600}
+    }] : [],
+    series:[
+      {name:'有数字化背景高管的公司占比',type:'line',smooth:true,symbol:'circle',symbolSize:5,
+       lineStyle:{width:2.6},areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,
+         [{offset:0,color:'rgba(31,78,121,0.16)'},{offset:1,color:'rgba(31,78,121,0)'}])},data:g('firm')},
+      {name:'数字化背景高管占全部高管比例',type:'line',smooth:true,symbol:'circle',symbolSize:5,
+       lineStyle:{width:2.6},data:g('exec')},
+      {name:'高管数字化背景均值(右轴)',type:'line',smooth:true,symbol:'circle',symbolSize:5,
+       yAxisIndex:1,lineStyle:{width:2.4,type:'dashed'},data:g('mean')}
+    ]
+  };
+  const c=charts.chart1||echarts.init(document.getElementById('chart1'));
+  c.setOption(opt,true);charts.chart1=c;
+  document.getElementById('srcBadge').textContent=isDemo?'当前：示意数据 · 非真实统计结果':'当前：自定义数据（已替换）';
+  document.getElementById('srcBadge').className='badge'+(isDemo?'':' ok');
+}
+renderTable();renderChart1();
+
+document.getElementById('btnApply').onclick=()=>{
+  document.querySelectorAll('#editWrap input').forEach(el=>{rows[+el.dataset.i][el.dataset.k]=el.value;});
+  isDemo=false;renderChart1();
+};
+document.getElementById('btnReset').onclick=()=>{
+  rows=DATA.demo.map(r=>({year:r[0],firm:r[1],exec:r[2],mean:r[3],n:''}));
+  isDemo=true;renderTable();renderChart1();
+};
+document.getElementById('btnPng').onclick=()=>{
+  if(!charts.chart1){alert('图表库未加载');return;}
+  const a=document.createElement('a');a.href=charts.chart1.getDataURL({pixelRatio:2,backgroundColor:'#fff'});
+  a.download='图1_高管数字化背景趋势.png';a.click();
+};
+document.getElementById('btnExport').onclick=()=>{
+  const head='year,有数字化背景高管的公司占比(%),数字化背景高管占全部高管比例(%),高管数字化背景均值(0/1),样本公司数,备注';
+  const body=rows.map(r=>[r.year,r.firm,r.exec,r.mean,r.n,isDemo?'示意数据':'用户数据'].join(',')).join('\n');
+  const blob=new Blob(['\ufeff'+head+'\n'+body],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='高管数字化背景_年度汇总.csv';a.click();
+};
+document.getElementById('btnCsv').onclick=()=>document.getElementById('fileCsv').click();
+document.getElementById('fileCsv').onchange=(e)=>{
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    const lines=String(rd.result).replace(/^\ufeff/,'').trim().split(/\r?\n/).filter(x=>x.trim());
+    const out=[];
+    for(let i=1;i<lines.length;i++){
+      const p=lines[i].split(',');
+      if(p.length<2||isNaN(parseInt(p[0])))continue;
+      out.push({year:parseInt(p[0]),firm:p[1],exec:p[2]||'',mean:p[3]||'',n:p[4]||''});
+    }
+    if(!out.length){alert('没读到有效数据行，请检查 CSV 格式（第一列须为年份）。');return;}
+    rows=out;isDemo=false;renderTable();renderChart1();
+  };
+  rd.readAsText(f,'utf-8');e.target.value='';
+};
+
+/* ---------- 图 2：政策推进（真实数据） ---------- */
+(function(){
+  const ys=DATA.years, cum=DATA.cum, nw=DATA.new_by_year;
+  const marks=DATA.batches.map(b=>({xAxis:String(b.year),label:{formatter:'第'+b.no+'批',fontSize:10,color:'#8a97a8'}}));
+  make('chart2',{
+    color:[BRAND,RED],
+    tooltip:{trigger:'axis',backgroundColor:'#fff',borderColor:'#e4e7ec',textStyle:{color:'#1c2431',fontSize:12}},
+    legend:{data:['当年新获批地区数','累计获批地区数'],top:4,textStyle:{color:'#6b7686',fontSize:11}},
+    grid:{left:52,right:58,top:52,bottom:46},
+    xAxis:Object.assign(axisBase(),{type:'category',data:ys.map(String),name:'年份',
+      axisLabel:{color:'#6b7686',fontSize:10,interval:3}}),
+    yAxis:[Object.assign(axisBase(),{type:'value',name:'当年新增',min:0,max:65}),
+           Object.assign(axisBase(),{type:'value',name:'累计',min:0,max:200,splitLine:{show:false}})],
+    series:[
+      {name:'当年新获批地区数',type:'bar',barMaxWidth:20,itemStyle:{color:BRAND,borderRadius:[3,3,0,0]},
+       data:nw,markLine:{silent:true,symbol:'none',lineStyle:{color:'#c9d4e2',type:'dashed',width:1},
+         label:{position:'insideEndTop',fontSize:10},data:marks}},
+      {name:'累计获批地区数',type:'line',step:'end',symbol:'circle',symbolSize:5,yAxisIndex:1,
+       lineStyle:{width:2.8,color:RED},itemStyle:{color:RED},data:cum}
+    ]
+  });
+})();
+
+/* ---------- 图 3：各批次数 ---------- */
+(function(){
+  const bs=DATA.batches;
+  make('chart3',{
+    grid:{left:52,right:24,top:26,bottom:54},
+    tooltip:{trigger:'axis',backgroundColor:'#fff',borderColor:'#e4e7ec',textStyle:{color:'#1c2431',fontSize:12}},
+    xAxis:Object.assign(axisBase(),{type:'category',data:bs.map(b=>'第'+b.no+'批'),
+      axisLabel:{color:'#6b7686',fontSize:10,interval:0,formatter:function(v,i){return v+'\n'+bs[i].year;}}}),
+    yAxis:Object.assign(axisBase(),{type:'value',name:'地区数',min:0,max:50}),
+    series:[{type:'bar',barMaxWidth:34,data:bs.map(b=>({value:b.n,
+      itemStyle:{color:b.year===2022?RED:BRAND,borderRadius:[4,4,0,0]}})),
+      label:{show:true,position:'top',color:'#1c2431',fontSize:11,fontWeight:600}}]
+  });
+})();
+
+/* ---------- 表格 ---------- */
+(function(){
+  const tb=document.querySelector('#batchTbl tbody');
+  tb.innerHTML=DATA.batches.map(b=>`<tr><td>第 ${b.no} 批</td><td>${b.year}</td><td>${b.approve}</td>
+    <td>${b.publish}</td><td>${b.doc}</td><td><b>${b.n}</b></td>
+    <td><a href="${b.url}" target="_blank">国务院批复原文 ↗</a></td></tr>`).join('');
+
+  const rt=document.querySelector('#regionTbl tbody');
+  function draw(list){
+    rt.innerHTML=list.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>第 ${r[2]} 批</td>
+      <td>${r[3]}</td><td>${r[4]}</td><td>${r[5]||'—'}</td></tr>`).join('');
+    document.getElementById('cnt').textContent='共 '+list.length+' 条';
+  }
+  draw(DATA.region_list);
+  document.getElementById('q').addEventListener('input',function(){
+    const k=this.value.trim();
+    if(!k){draw(DATA.region_list);return;}
+    draw(DATA.region_list.filter(r=>r.join(' ').indexOf(k)>=0));
+  });
+})();
+</script>
+</body>
+</html>

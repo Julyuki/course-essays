@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高管特征年度趋势 · 双折线图（真实数据，非数字化背景）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"
+        onerror="this.onerror=null;this.src='https://unpkg.com/echarts@5/dist/echarts.min.js'"></script>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--line:#e4e7ec;--soft:#f1f4f8;--text:#1c2431;
+    --muted:#6b7686;--brand:#1f4e79;--red:#c8342a;--amber:#b26a00;
+    --warnbg:#fff3f1;--warnline:#ffc9c2;--warntx:#9c1c14;}
+  *{box-sizing:border-box}
+  body{margin:0;padding:28px 18px 70px;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.65}
+  .wrap{max-width:1080px;margin:0 auto}
+  h1{font-size:23px;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+  h2{font-size:18px;margin:0 0 3px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+  .note{color:var(--muted);font-size:12.5px;margin:2px 0 13px}
+  .banner{background:var(--warnbg);border:1px solid var(--warnline);border-left:4px solid var(--red);
+    border-radius:8px;padding:13px 16px;margin-bottom:18px;color:var(--warntx);font-size:13px}
+  .banner b{font-size:14px}
+  .banner ul{margin:8px 0 0;padding-left:20px}.banner li{margin:3px 0}
+  .chart{width:100%;height:420px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:10px 0 4px}
+  select,button{font:inherit;font-size:12.5px;padding:6px 10px;border-radius:6px;
+    border:1px solid var(--line);background:#fff;color:var(--text);cursor:pointer}
+  label{font-size:12.5px;color:var(--muted)}
+  .pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:12px;
+    background:#eef4fa;color:var(--brand);border:1px solid #cddfee;font-weight:600}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .stat .v{font-size:22px;font-weight:600;color:var(--brand);margin-top:3px}
+  .stat .u{font-size:11px;color:var(--muted)}
+  table{border-collapse:collapse;width:100%;font-size:12.5px}
+  th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:right}
+  th{background:var(--soft);color:var(--muted);font-weight:600;position:sticky;top:0}
+  td:first-child,th:first-child{text-align:left}
+  .scroll{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+  code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:12px}
+  .foot{color:var(--muted);font-size:12px;margin-top:22px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>高管特征年度趋势 · 双折线图<span class="pill">真实数据</span></h1>
+  <div class="sub">齐玥 · 电商实验2401班　|　源数据已缩尾，2001–2024，59,241 公司-年度</div>
+
+  <div class="banner">
+    <b>⚠ 这不是「高管数字化背景」，请勿当作该变量的实证结论</b>
+    <ul>
+      <li>源 <code>.dta</code> 共 46 列，全部是财务与治理控制变量（Size / Lev / ROA / Mshare / Pay 等），<b>没有高管数字化背景</b>；华证 ESG 数据也只有评级与得分。</li>
+      <li>本图改用文件里<b>真实存在的高管特征代理指标</b>：默认画管理层持股比例（Mshare）与高管薪酬（Pay）。它们能回答「高管特征是否随时间变化」，但<b>不能代表数字化经历/背景</b>。</li>
+      <li>要出「高管数字化背景」的真图，需提供含高管简历或数字化经历 0/1 标记的原始数据。</li>
+    </ul>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">样本公司-年度</div><div class="v">59,241</div><div class="u">2001–2024</div></div>
+    <div class="stat"><div class="k">上市公司数</div><div class="v">5,271</div><div class="u">家</div></div>
+    <div class="stat"><div class="k">Mshare 首→末</div><div class="v" id="delta">—</div><div class="u">管理层持股比例均值</div></div>
+  </div>
+
+  <div class="card">
+    <h2>图 1　高管特征年度趋势（双折线）</h2>
+    <div class="note">两条折线分别使用左轴与右轴，可自由切换指标；默认按年度<b>均值</b>（缩尾后数据）。切换「中位数」可做稳健性对照。</div>
+    <div class="toolbar">
+      <label>左轴指标</label><select id="selA" onchange="draw()"></select>
+      <label>右轴指标</label><select id="selB" onchange="draw()"></select>
+      <label>统计量</label>
+      <select id="selStat" onchange="draw()">
+        <option value="mean">年度均值</option><option value="median">年度中位数</option>
+      </select>
+      <button onclick="reset()">恢复默认</button>
+    </div>
+    <div id="chart" class="chart"></div>
+    <div class="note" style="margin-top:10px" id="note"></div>
+  </div>
+
+  <div class="card">
+    <h2>逐年明细（全部高管相关变量）</h2>
+    <div class="note">「有效数」为该年该变量非缺失的公司-年度数。2001–2004 年 Mshare 均值极低，与股权分置改革前管理层持股制度背景一致。</div>
+    <div class="scroll"><table id="tbl"><thead><tr>
+      <th>年份</th><th>样本公司数</th><th>Mshare 均值(%)</th><th>Pay 均值(ln)</th>
+      <th>Dual 均值</th><th>Indep 均值(%)</th><th>Board 均值(ln)</th>
+    </tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <h2>口径与复现</h2>
+    <div class="note" style="line-height:1.95">
+      <b>数据源</b>：<code>/Users/qiyue/Desktop/上市公司 控制变量_剔除金融剔除ST或PT已缩尾(2).dta</code><br>
+      <b>处理</b>：按 <code>year</code> 分组，对高管相关变量取年度均值/中位数；缺失值不参与计算；原始面板已缩尾。<br>
+      <b>变量含义</b>：<code>Mshare</code>=管理层持股比例；<code>Pay</code>=高管薪酬（对数量纲）；<code>Dual</code>=两职合一（0/1）；<code>Indep</code>=独立董事占比；<code>Board</code>=董事人数（对数量纲）。<br>
+      <b>复现</b>：<code>生成高管特征双折线.py</code> 一键重建全部产物；<code>高管特征_年度汇总.csv</code> 为逐年明细；<code>chart_exec.json</code> 为绘图数据。
+    </div>
+  </div>
+
+  <div class="foot">真实数据 · 明确标注非数字化背景 · 拿到高管数字化原始数据后可直接替换本图</div>
+</div>
+
+<script>
+var D = {"years": [2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024], "n_firms": [959, 1002, 1033, 1123, 1141, 1160, 1234, 1345, 1441, 1754, 2031, 2220, 2234, 2296, 2469, 2712, 3128, 3330, 3473, 3829, 4381, 4811, 5084, 5051], "vars": {"Mshare": {"name": "管理层持股比例", "unit": "%", "ratio": true, "mean": [0.0397, 0.1731, 0.4806, 1.5496, 1.415, 1.9934, 3.7869, 4.8468, 6.3649, 11.0477, 13.5884, 13.609, 12.4634, 12.6341, 13.2887, 13.7312, 16.2755, 15.5867, 15.1083, 15.4863, 15.9206, 16.4208, 16.5366, 15.5224], "median": [0.0134, 0.0096, 0.0065, 0.0057, 0.0052, 0.0055, 0.0067, 0.007, 0.0064, 0.0121, 0.0238, 0.036, 0.0535, 0.1909, 0.5266, 0.8449, 2.7208, 2.687, 2.8975, 3.8693, 4.7687, 5.5672, 5.5403, 4.0068], "n": [950, 994, 1024, 1106, 1109, 1111, 1147, 1241, 1343, 1645, 1981, 2217, 2167, 2187, 2387, 2680, 3043, 3228, 3347, 3676, 4287, 4696, 4966, 4121]}, "Pay": {"name": "高管薪酬（对数）", "unit": "ln(薪酬)", "ratio": false, "mean": [12.3839, 12.0938, 12.1591, 12.0528, 14.0062, 14.1431, 14.4099, 14.5223, 14.6326, 14.7842, 14.9127, 14.9745, 15.0348, 15.0908, 15.1352, 15.1975, 15.2898, 15.3868, 15.5004, 15.5744, 15.6424, 15.6642, 15.6593, 15.6772], "median": [12.5828, 12.2308, 12.0347, 11.8582, 14.0225, 14.1318, 14.4017, 14.5131, 14.6298, 14.7736, 14.8988, 14.954, 15.0009, 15.0555, 15.111, 15.1731, 15.2405, 15.3364, 15.4622, 15.5453, 15.6139, 15.6245, 15.6378, 15.6425], "n": [179, 111, 90, 70, 1125, 1127, 1225, 1338, 1435, 1751, 2027, 2215, 2230, 2290, 2461, 2706, 3119, 3324, 3467, 3787, 4374, 4803, 5073, 4206]}, "Dual": {"name": "两职合一比例", "unit": "0/1 均值", "ratio": true, "mean": [0.123, 0.1108, 0.1065, 0.1104, 0.1148, 0.1198, 0.141, 0.1494, 0.1693, 0.2121, 0.2452, 0.2518, 0.2431, 0.2483, 0.2544, 0.2699, 0.3031, 0.297, 0.3078, 0.3178, 0.344, 0.3486, 0.3584, 0.2835], "median": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "n": [959, 1002, 1033, 1123, 1141, 1160, 1234, 1345, 1441, 1754, 2031, 2220, 2234, 2296, 2469, 2712, 3128, 3330, 3473, 3829, 4381, 4811, 5084, 5051]}, "Indep": {"name": "独立董事占比", "unit": "%", "ratio": true, "mean": [5.9231, 23.9991, 32.4923, 34.0638, 34.6601, 35.1714, 35.7918, 36.2065, 36.4358, 36.6256, 36.9095, 37.0453, 37.2895, 37.2431, 37.6954, 37.5678, 37.5985, 37.8202, 37.9118, 37.9088, 37.8362, 37.9165, 38.1749, 38.2199], "median": [0.0, 22.22, 33.33, 33.33, 33.33, 33.33, 33.33, 33.33, 33.33, 33.33, 33.33, 33.33, 33.33, 33.33, 36.36, 36.36, 35.71, 36.36, 36.36, 36.36, 36.36, 36.36, 37.5, 37.5], "n": [953, 993, 1026, 1112, 1138, 1157, 1231, 1342, 1439, 1752, 2029, 2218, 2232, 2294, 2466, 2710, 3126, 3329, 3473, 3793, 4381, 4811, 5084, 4215]}, "Board": {"name": "董事人数（对数）", "unit": "ln(人数)", "ratio": false, "mean": [2.1817, 2.2585, 2.2445, 2.2384, 2.2324, 2.2236, 2.2153, 2.2048, 2.1935, 2.1836, 2.1749, 2.1688, 2.1585, 2.1412, 2.1253, 2.122, 2.1152, 2.109, 2.1037, 2.101, 2.0907, 2.084, 2.0741, 2.0726], "median": [2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972], "n": [953, 993, 1026, 1112, 1138, 1157, 1231, 1342, 1439, 1752, 2029, 2218, 2232, 2294, 2466, 2710, 3126, 3329, 3473, 3793, 4381, 4811, 5084, 4215]}, "Mfee": {"name": "管理费用率", "unit": "比率", "ratio": false, "mean": [0.1271, 0.1308, 0.1646, 0.1181, 0.2569, 0.1239, 0.1011, 0.2333, 0.2159, 0.1159, 0.2111, 0.4365, 0.5406, 0.412, 0.8457, 0.8458, 0.4405, 0.452, 0.4895, 0.5778, 0.7154, 0.0784, 0.079, 0.0821], "median": [0.0836, 0.0819, 0.0856, 0.0783, 0.0819, 0.073, 0.0597, 0.0663, 0.0718, 0.0701, 0.0737, 0.0847, 0.0855, 0.0888, 0.1, 0.1026, 0.0944, 0.0643, 0.0656, 0.0636, 0.0616, 0.0591, 0.0616, 0.0641], "n": [957, 1000, 999, 1112, 1096, 1136, 1229, 1330, 1427, 1731, 2016, 2177, 2175, 2273, 2409, 2626, 3055, 3257, 3398, 3745, 4281, 4803, 5079, 5049]}, "INST": {"name": "机构投资者持股比例", "unit": "比例", "ratio": true, "mean": [0.0107, 0.0152, 0.613, 0.6158, 0.6066, 0.5614, 0.5544, 0.5391, 0.5262, 0.5083, 0.4848, 0.4679, 0.4595, 0.4497, 0.4467, 0.4385, 0.423, 0.4229, 0.4207, 0.4178, 0.4201, 0.4144, 0.4084, 0.3893], "median": [0.0045, 0.0063, 0.6302, 0.6331, 0.6205, 0.5678, 0.5595, 0.5451, 0.5396, 0.5296, 0.506, 0.4905, 0.4834, 0.4754, 0.4737, 0.4598, 0.4406, 0.4344, 0.4299, 0.4219, 0.4189, 0.4107, 0.4001, 0.3829], "n": [562, 751, 1030, 1120, 1138, 1157, 1226, 1333, 1432, 1751, 2027, 2214, 2224, 2292, 2467, 2709, 3127, 3329, 3469, 3786, 4378, 4810, 5079, 4212]}, "Top1": {"name": "第一大股东持股比例", "unit": "比例", "ratio": true, "mean": [NaN, NaN, 0.4381, 0.4279, 0.4102, 0.3666, 0.3664, 0.3719, 0.3724, 0.3716, 0.3709, 0.371, 0.3641, 0.3582, 0.3497, 0.3408, 0.3407, 0.338, 0.3331, 0.3285, 0.3263, 0.3234, 0.3214, 0.3196], "median": [NaN, NaN, 0.4397, 0.42, 0.3938, 0.3494, 0.3541, 0.3596, 0.3592, 0.3577, 0.3568, 0.3547, 0.3476, 0.3383, 0.3309, 0.3212, 0.3209, 0.3171, 0.3079, 0.3031, 0.3014, 0.2995, 0.2981, 0.2972], "n": [0, 0, 1030, 1120, 1138, 1157, 1231, 1342, 1439, 1752, 2029, 2218, 2232, 2294, 2467, 2710, 3127, 3329, 3473, 3795, 4381, 4811, 5084, 5050]}, "Employ": {"name": "员工总人数", "unit": "人", "ratio": false, "mean": [2794.7847, 2909.9419, 3045.5972, 3087.3271, 3320.6938, 3707.5745, 4029.2964, 4313.9878, 4499.5591, 4436.0469, 4534.6206, 4687.9219, 4969.624, 5095.2769, 5023.9844, 5084.1079, 4838.5903, 4976.0239, 4983.1099, 4945.1128, 4670.29, 4378.5913, 4273.96, 4310.543], "median": [1693.5, 1651.0, 1710.0, 1700.0, 1740.0, 1868.0, 1908.0, 1882.0, 1881.0, 1789.0, 1737.0, 1814.0, 1943.0, 1946.0, 1971.0, 1957.0, 1918.0, 1987.0, 1988.0, 1833.0, 1708.5, 1597.5, 1548.0, 1610.0], "n": [952, 997, 1028, 1119, 1133, 1149, 1225, 1337, 1433, 1745, 2026, 2217, 2230, 2293, 2467, 2710, 3127, 3329, 3473, 3793, 4380, 4810, 5084, 4217]}, "Cap1": {"name": "人均资产（对数）", "unit": "ln(元/人)", "ratio": false, "mean": [13.6611, 13.7408, 13.8645, 13.9242, 13.9458, 13.9789, 14.0719, 14.1016, 14.1983, 14.2715, 14.3004, 14.2894, 14.3585, 14.4183, 14.484, 14.5498, 14.5528, 14.5919, 14.6393, 14.6932, 14.7265, 14.784, 14.8002, 14.8178], "median": [13.4816, 13.566, 13.6785, 13.7215, 13.744, 13.7613, 13.8332, 13.8795, 13.985, 14.0983, 14.1413, 14.151, 14.2246, 14.2536, 14.3437, 14.4365, 14.4496, 14.4867, 14.5212, 14.5944, 14.6352, 14.6859, 14.714, 14.743], "n": [952, 997, 1028, 1119, 1133, 1149, 1225, 1337, 1433, 1745, 2026, 2217, 2230, 2293, 2467, 2710, 3127, 3329, 3473, 3793, 4380, 4810, 5084, 4217]}, "Cap2": {"name": "资产营收比", "unit": "倍", "ratio": false, "mean": [3.1314, 2.9636, 2.7436, 2.3913, 2.3923, 2.2718, 2.1112, 2.1947, 2.3845, 2.352, 2.3056, 2.4185, 2.3982, 2.6575, 2.8425, 2.7897, 2.492, 2.4835, 2.4883, 2.7242, 2.4531, 2.6672, 2.7344, 2.7991], "median": [2.4101, 2.269, 2.0472, 1.8496, 1.776, 1.657, 1.5937, 1.5736, 1.7258, 1.7653, 1.7339, 1.8514, 1.8493, 1.954, 2.1083, 2.1445, 1.9677, 1.8988, 1.9095, 2.0296, 1.9138, 2.0345, 2.1074, 2.1384], "n": [958, 1002, 1033, 1123, 1141, 1160, 1234, 1345, 1441, 1754, 2030, 2220, 2234, 2295, 2469, 2712, 3128, 3330, 3472, 3826, 4381, 4809, 5082, 5051]}}, "default": ["Mshare", "Pay"]};
+var C = echarts.init(document.getElementById('chart'));
+var BRAND='#1f4e79', RED='#c8342a', AMBER='#b26a00', MUTED='#6b7686', LINE='#e4e7ec';
+var KEYS = Object.keys(D.vars);
+
+KEYS.forEach(function(k){
+  ['selA','selB'].forEach(function(id){
+    var o=document.createElement('option'); o.value=k; o.textContent=D.vars[k].name;
+    document.getElementById(id).appendChild(o);
+  });
+});
+document.getElementById('selA').value=D.default[0];
+document.getElementById('selB').value=D.default[1];
+
+function fmt(v,unit){
+  if(v===null||v===undefined) return '—';
+  if(unit==='%'||unit==='ln(薪酬)'||unit==='ln(人数)'||unit==='ln(元/人)') return v.toFixed(2)+unit;
+  if(unit==='倍'||unit==='比率'||unit==='比例'||unit==='0/1 均值') return v.toFixed(4);
+  return Math.round(v).toLocaleString();
+}
+function draw(){
+  var a=document.getElementById('selA').value, b=document.getElementById('selB').value;
+  var st=document.getElementById('selStat').value;
+  var A=D.vars[a], B=D.vars[b];
+  C.setOption({
+    animationDuration:650,
+    grid:{left:70,right:74,top:54,bottom:58},
+    tooltip:{trigger:'axis',backgroundColor:'#fff',borderColor:LINE,borderWidth:1,
+      textStyle:{color:'#1c2431',fontSize:12.5},
+      axisPointer:{type:'line',lineStyle:{color:'#b6c0cc',type:'dashed'}},
+      formatter:function(ps){
+        var i=ps[0].dataIndex;
+        return '<b>'+D.years[i]+' 年</b>　样本 '+D.n_firms[i].toLocaleString()+' 家<br>'
+          +ps.map(function(p){return p.marker+p.seriesName+'：<b>'+fmt(p.value,p.seriesName.indexOf(D.vars[a].name)>=0?A.unit:B.unit)+'</b>'}).join('<br>');
+      }},
+    legend:{top:8,itemWidth:22,itemHeight:11,textStyle:{color:MUTED,fontSize:12}},
+    xAxis:{type:'category',data:D.years,boundaryGap:false,
+      axisLine:{lineStyle:{color:'#c9d0d9'}},axisTick:{show:false},
+      axisLabel:{color:MUTED,fontSize:11,interval:1}},
+    yAxis:[
+      {type:'value',name:A.name+'（'+A.unit+'）',nameTextStyle:{color:BRAND,fontSize:11},
+       axisLine:{show:false},axisTick:{show:false},axisLabel:{color:BRAND,fontSize:11},
+       splitLine:{lineStyle:{color:LINE}}},
+      {type:'value',name:B.name+'（'+B.unit+'）',nameTextStyle:{color:RED,fontSize:11},
+       axisLine:{show:false},axisTick:{show:false},axisLabel:{color:RED,fontSize:11},
+       splitLine:{show:false}}
+    ],
+    series:[
+      {name:A.name,type:'line',yAxisIndex:0,data:A[st],smooth:false,symbol:'circle',symbolSize:6,
+       lineStyle:{width:2.6,color:BRAND},itemStyle:{color:BRAND},connectNulls:true},
+      {name:B.name,type:'line',yAxisIndex:1,data:B[st],smooth:false,symbol:'rect',symbolSize:6,
+       lineStyle:{width:2.6,color:RED},itemStyle:{color:RED},connectNulls:true}
+    ]
+  },true);
+  document.getElementById('note').innerHTML=
+    '当前显示：<b>'+A.name+'</b>（左轴，'+A.unit+'）与 <b>'+B.name+'</b>（右轴，'+B.unit+'），'
+    +(st==='mean'?'年度均值':'年度中位数')+'。'
+    +'⚠ 两者均为真实高管特征，<b>不是「高管数字化背景」</b>。';
+}
+function reset(){
+  document.getElementById('selA').value=D.default[0];
+  document.getElementById('selB').value=D.default[1];
+  document.getElementById('selStat').value='mean';
+  draw();
+}
+var tb=document.querySelector('#tbl tbody');
+D.years.forEach(function(y,i){
+  var tr=document.createElement('tr');
+  [y,D.n_firms[i].toLocaleString(),D.vars.Mshare.mean[i],D.vars.Pay.mean[i],
+   D.vars.Dual.mean[i],D.vars.Indep.mean[i],D.vars.Board.mean[i]]
+   .forEach(function(v,j){var td=document.createElement('td');
+     td.textContent=j>=2?fmt(v,[null,null,'%','ln(薪酬)','0/1 均值','%','ln(人数)'][j]):v;
+     tr.appendChild(td)});
+  tb.appendChild(tr);
+});
+var ms=D.vars.Mshare.mean;
+document.getElementById('delta').textContent=fmt(ms[0],'%')+' → '+fmt(ms[ms.length-1],'%');
+draw();
+window.addEventListener('resize',function(){C.resize()});
+</script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图 1　合并数据年度趋势（真实数据）</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--line:#e4e7ec;--soft:#f1f4f8;--text:#1c2431;
+    --muted:#6b7686;--brand:#1f4e79;--red:#c8342a;--green:#12663e;
+    --warnbg:#fff3f1;--warnline:#ffc9c2;--warntx:#9c1c14;}
+  *{box-sizing:border-box}
+  body{margin:0;padding:28px 18px 70px;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.65}
+  .wrap{max-width:1000px;margin:0 auto}
+  h1{font-size:24px;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+  h2{font-size:17px;margin:0 0 4px}
+  h3{font-size:14px;margin:20px 0 6px;color:var(--brand)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+  .note{color:var(--muted);font-size:12.5px;margin:2px 0 12px}
+  .banner{background:var(--warnbg);border:1px solid var(--warnline);border-left:4px solid var(--red);
+    border-radius:8px;padding:13px 16px;margin-bottom:18px;color:var(--warntx);font-size:13px}
+  .banner b{font-size:14px}
+  .banner ul{margin:8px 0 0;padding-left:20px}
+  .banner li{margin:3px 0}
+  .badge{display:inline-block;font-size:11px;padding:2px 9px;border-radius:12px;margin-left:8px;
+    vertical-align:middle;font-weight:600;background:#e6f2ea;color:var(--green);border:1px solid #b9ddc7}
+  .ctrl{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;margin:10px 0 4px}
+  .ctrl label{font-size:12.5px;color:var(--muted);display:block;margin-bottom:4px}
+  select,button{font:inherit;font-size:13px;padding:7px 11px;border:1px solid var(--line);
+    border-radius:7px;background:#fff;color:var(--text);cursor:pointer}
+  select{min-width:210px}
+  button:hover{background:var(--soft)}
+  .radios{font-size:13px;display:flex;gap:14px;align-items:center;padding-bottom:7px}
+  .radios label{cursor:pointer;color:var(--text)}
+  .chartbox{position:relative;width:100%}
+  svg{width:100%;height:auto;display:block}
+  .tip{position:absolute;pointer-events:none;background:rgba(28,36,49,.94);color:#fff;font-size:12px;
+    padding:7px 10px;border-radius:6px;line-height:1.55;white-space:nowrap;opacity:0;transition:opacity .12s;z-index:5}
+  .legend{display:flex;gap:24px;flex-wrap:wrap;font-size:12.5px;margin:4px 0 8px;color:var(--muted)}
+  .legend i{display:inline-block;width:22px;height:3px;border-radius:2px;vertical-align:middle;margin-right:7px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+  summary{cursor:pointer;font-size:13px;color:var(--brand)}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;margin-top:10px}
+  th,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-weight:600;background:var(--soft)}
+  code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:12px}
+  .foot{color:var(--muted);font-size:12px;text-align:center;margin-top:26px}
+  .kv{display:grid;grid-template-columns:120px 1fr;gap:5px 14px;font-size:12.5px}
+  .kv b{color:var(--brand);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>图 1　上市公司年度趋势折线图 <span class="badge">真实数据</span></h1>
+  <div class="sub">齐玥 · 电商实验2401班　|　数据源：合并数据_控制变量_华证ESG.dta（59,241 公司—年度，2001–2024）　|　生成于 2026-12-03</div>
+
+  <div class="banner">
+    <b>⚠ 本图不含「高管数字化背景」变量，也绝不代表它的趋势</b>
+    <ul>
+      <li>合并后的 64 列数据里，<b>没有任何高管个人背景 / 简历字段</b>；新增的 18 列全部是华证 ESG 评级、得分与行业分类。</li>
+      <li>「高管数字化背景」必须从高管简历文本中识别（专业、学历、任职经历、技术职务等），<b>无法由财务、治理或 ESG 评级数据推算</b>，我不会编造。</li>
+      <li>下面画的是合并数据中<b>真实可得</b>的高管特征 / 治理 / ESG 指标的年度趋势，作为描述性统计图 1 的可交付版本。</li>
+      <li>拿到真实的高管数字化背景数据后，用 <code>补数据后一键生成图1.py</code> 或 <code>图1_高管数字化背景趋势.html</code> 出正牌图 1。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>年度趋势（双 Y 轴，可切换变量）</h2>
+    <div class="note">左轴 / 右轴各选一个变量，可选均值或中位数。ESG 类变量自 <b>2009 年</b>起才有值，折线自动从 2009 开始，不是数据缺失错误。</div>
+    <div class="ctrl">
+      <div><label>左轴变量</label><select id="selL" onchange="render()"></select></div>
+      <div><label>右轴变量</label><select id="selR" onchange="render()"></select></div>
+      <div class="radios">
+        <label><input type="radio" name="stat" value="mean" checked onchange="render()"> 年度均值</label>
+        <label><input type="radio" name="stat" value="median" onchange="render()"> 年度中位数</label>
+      </div>
+    </div>
+    <div class="chartbox">
+      <svg id="chart" viewBox="0 0 960 430" role="img" aria-label="年度趋势双折线图"></svg>
+      <div class="tip" id="tip"></div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="actions">
+      <button onclick="downloadSVG()">下载 SVG 图</button>
+      <button onclick="copyTable()">复制当前两列数据</button>
+      <button onclick="reset()">恢复默认</button>
+    </div>
+    <details><summary>查看逐年数值</summary><table id="tbl"></table></details>
+  </div>
+
+  <div class="card">
+    <h2>变量口径（别混用）</h2>
+    <div class="kv" id="kv"></div>
+    <h3>常见坑</h3>
+    <p style="font-size:12.5px;margin:4px 0">① <code>ESG得分_年均值</code> 名字叫「得分」，取值却是 <b>1–9</b>，实际是季度「赋分」的年均，不是 0–100 得分；② 「华证年度数据」的年度值是 <b>当年 Q4(10-31) 快照</b>，不是四个季度的平均；③ <code>Dual</code>、<code>INST</code> 原始是 0–1，本图已 ×100 显示为百分比；④ <b>2024 年 ESG 综合得分均值由 74.22 降至 71.89，标准差由 3.9 扩至 8.6</b>，源头是华证自 2024 Q2 起整体下调、分布变宽（非合并错误），属评级口径调整，<b>不宜解读为「企业 ESG 表现恶化」</b>；跨年比较建议同时看赋分(1–9) 或 <code>ESG得分_年均值</code>。</p>
+  </div>
+
+  <div class="card">
+    <h2>想要正牌的「高管数字化背景趋势图」，下一步怎么做</h2>
+    <div class="kv">
+      <b>缺什么</b><span>公司—年度层面的 <code>stkcd, year, 是否有数字化背景高管(0/1)</code>，能再加 <code>数字化背景高管人数, 高管总人数</code> 更好</span>
+      <b>从哪拿</b><span>CSMAR / CNRDS「高管人物特征」「董监高个人特征」、年报「董事、监事、高级管理人员情况」简历、Wind 高管简历库</span>
+      <b>怎么判定</b><span>满足任一记为 1：计算机/软件/电子信息/电子商务/信息管理等专业或学历；曾在互联网、IT、通信、数字经济类企业任职；曾任 CIO/CTO/技术或数字化总监</span>
+      <b>给我之后</b><span>运行 <code>补数据后一键生成图1.py</code>，自动并入合并面板、算年度占比、生成正牌图 1；或把三列汇总粘进 <code>图1_高管数字化背景趋势.html</code> 即时重绘</span>
+    </div>
+  </div>
+
+  <div class="foot">本页全部数值来自合并数据真实统计 · 不含任何示例或编造数据 · 不含高管数字化背景变量</div>
+</div>
+
+<script>
+const D = {"years": [2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024], "vars": {"Mshare": {"name": "管理层持股比例", "unit": "%", "scale": 1, "cat": "高管/治理", "note": "管理层持股数占总股本比例"}, "Pay": {"name": "高管薪酬(对数)", "unit": "ln", "scale": 1, "cat": "高管/治理", "note": "高管薪酬总额取自然对数"}, "Dual": {"name": "两职合一公司占比", "unit": "%", "scale": 100, "cat": "高管/治理", "note": "董事长兼任总经理的公司占比（原始为0/1，此处×100）"}, "Indep": {"name": "独立董事占比", "unit": "%", "scale": 1, "cat": "高管/治理", "note": "独立董事人数占董事会人数比例"}, "Board": {"name": "董事会规模(对数)", "unit": "ln", "scale": 1, "cat": "高管/治理", "note": "董事人数取自然对数"}, "Mfee": {"name": "管理费用率", "unit": "", "scale": 1, "cat": "高管/治理", "note": "管理费用占营业收入比例"}, "INST": {"name": "机构持股比例", "unit": "%", "scale": 100, "cat": "高管/治理", "note": "机构投资者持股比例（原始0~1，此处×100）"}, "ESG综合得分": {"name": "华证ESG综合得分", "unit": "分", "scale": 1, "cat": "ESG", "note": "0~100，年度值=当年Q4(10-31)快照，2009年起"}, "ESG综合赋分": {"name": "华证ESG综合赋分", "unit": "1-9", "scale": 1, "cat": "ESG", "note": "九档评级C~AAA赋值1~9，2009年起"}, "ESG得分_年均值": {"name": "ESG赋分年均值", "unit": "1-9", "scale": 1, "cat": "ESG", "note": "注意：名为『得分』实为季度赋分1~9的年均，2009年起"}, "E得分": {"name": "华证E环境得分", "unit": "分", "scale": 1, "cat": "ESG", "note": "0~100，2009年起"}, "S得分": {"name": "华证S社会得分", "unit": "分", "scale": 1, "cat": "ESG", "note": "0~100，2009年起"}, "G得分": {"name": "华证G治理得分", "unit": "分", "scale": 1, "cat": "ESG", "note": "0~100，2009年起"}, "Size": {"name": "公司规模(对数)", "unit": "ln", "scale": 1, "cat": "公司特征", "note": "总资产取自然对数"}, "ROA": {"name": "总资产净利润率", "unit": "", "scale": 1, "cat": "公司特征", "note": "净利润/总资产"}, "TobinQ": {"name": "托宾Q值", "unit": "", "scale": 1, "cat": "公司特征", "note": "市场价值/重置成本"}}, "data": {"Mshare": {"mean": [0.0397, 0.1731, 0.4806, 1.5496, 1.415, 1.9934, 3.7869, 4.8468, 6.3649, 11.0477, 13.5884, 13.609, 12.4634, 12.6341, 13.2887, 13.7312, 16.2755, 15.5867, 15.1083, 15.4863, 15.9206, 16.4208, 16.5366, 15.5224], "median": [0.0134, 0.0096, 0.0065, 0.0057, 0.0052, 0.0055, 0.0067, 0.007, 0.0064, 0.0121, 0.0238, 0.036, 0.0535, 0.1909, 0.5266, 0.8449, 2.7208, 2.687, 2.8975, 3.8693, 4.7687, 5.5672, 5.5403, 4.0068], "n": [950, 994, 1024, 1106, 1109, 1111, 1147, 1241, 1343, 1645, 1981, 2217, 2167, 2187, 2387, 2680, 3043, 3228, 3347, 3676, 4287, 4696, 4966, 4121]}, "Pay": {"mean": [12.3839, 12.0938, 12.1591, 12.0528, 14.0062, 14.1431, 14.4099, 14.5223, 14.6326, 14.7842, 14.9127, 14.9745, 15.0348, 15.0908, 15.1352, 15.1975, 15.2898, 15.3868, 15.5004, 15.5744, 15.6424, 15.6642, 15.6593, 15.6772], "median": [12.5828, 12.2308, 12.0347, 11.8582, 14.0225, 14.1318, 14.4017, 14.5131, 14.6298, 14.7736, 14.8988, 14.954, 15.0009, 15.0555, 15.111, 15.1731, 15.2405, 15.3364, 15.4622, 15.5453, 15.6139, 15.6245, 15.6378, 15.6425], "n": [179, 111, 90, 70, 1125, 1127, 1225, 1338, 1435, 1751, 2027, 2215, 2230, 2290, 2461, 2706, 3119, 3324, 3467, 3787, 4374, 4803, 5073, 4206]}, "Dual": {"mean": [0.123, 0.1108, 0.1065, 0.1104, 0.1148, 0.1198, 0.141, 0.1494, 0.1693, 0.2121, 0.2452, 0.2518, 0.2431, 0.2483, 0.2544, 0.2699, 0.3031, 0.297, 0.3078, 0.3178, 0.344, 0.3486, 0.3584, 0.2835], "median": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "n": [959, 1002, 1033, 1123, 1141, 1160, 1234, 1345, 1441, 1754, 2031, 2220, 2234, 2296, 2469, 2712, 3128, 3330, 3473, 3829, 4381, 4811, 5084, 5051]}, "Indep": {"mean": [5.9231, 23.9991, 32.4923, 34.0638, 34.6601, 35.1714, 35.7918, 36.2065, 36.4358, 36.6256, 36.9095, 37.0453, 37.2895, 37.2431, 37.6954, 37.5678, 37.5985, 37.8202, 37.9118, 37.9088, 37.8362, 37.9165, 38.1749, 38.2199], "median": [0.0, 22.22, 33.33, 33.33, 33.33, 33.33, 33.33, 33.33, 33.33, 33.33, 33.33, 33.33, 33.33, 33.33, 36.36, 36.36, 35.71, 36.36, 36.36, 36.36, 36.36, 36.36, 37.5, 37.5], "n": [953, 993, 1026, 1112, 1138, 1157, 1231, 1342, 1439, 1752, 2029, 2218, 2232, 2294, 2466, 2710, 3126, 3329, 3473, 3793, 4381, 4811, 5084, 4215]}, "Board": {"mean": [2.1817, 2.2585, 2.2445, 2.2384, 2.2324, 2.2236, 2.2153, 2.2048, 2.1935, 2.1836, 2.1749, 2.1688, 2.1585, 2.1412, 2.1253, 2.122, 2.1152, 2.109, 2.1037, 2.101, 2.0907, 2.084, 2.0741, 2.0726], "median": [2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972, 2.1972], "n": [953, 993, 1026, 1112, 1138, 1157, 1231, 1342, 1439, 1752, 2029, 2218, 2232, 2294, 2466, 2710, 3126, 3329, 3473, 3793, 4381, 4811, 5084, 4215]}, "Mfee": {"mean": [0.1271, 0.1308, 0.1646, 0.1181, 0.2569, 0.1239, 0.1011, 0.2333, 0.2159, 0.1159, 0.2111, 0.4365, 0.5406, 0.412, 0.8457, 0.8458, 0.4405, 0.452, 0.4895, 0.5778, 0.7154, 0.0784, 0.079, 0.0821], "median": [0.0836, 0.0819, 0.0856, 0.0783, 0.0819, 0.073, 0.0597, 0.0663, 0.0718, 0.0701, 0.0737, 0.0847, 0.0855, 0.0888, 0.1, 0.1026, 0.0944, 0.0643, 0.0656, 0.0636, 0.0616, 0.0591, 0.0616, 0.0641], "n": [957, 1000, 999, 1112, 1096, 1136, 1229, 1330, 1427, 1731, 2016, 2177, 2175, 2273, 2409, 2626, 3055, 3257, 3398, 3745, 4281, 4803, 5079, 5049]}, "INST": {"mean": [0.0107, 0.0152, 0.613, 0.6158, 0.6066, 0.5614, 0.5544, 0.5391, 0.5262, 0.5083, 0.4848, 0.4679, 0.4595, 0.4497, 0.4467, 0.4385, 0.423, 0.4229, 0.4207, 0.4178, 0.4201, 0.4144, 0.4084, 0.3893], "median": [0.0045, 0.0063, 0.6302, 0.6331, 0.6205, 0.5678, 0.5595, 0.5451, 0.5396, 0.5296, 0.506, 0.4905, 0.4834, 0.4754, 0.4737, 0.4598, 0.4406, 0.4344, 0.4299, 0.4219, 0.4189, 0.4107, 0.4001, 0.3829], "n": [562, 751, 1030, 1120, 1138, 1157, 1226, 1333, 1432, 1751, 2027, 2214, 2224, 2292, 2467, 2709, 3127, 3329, 3469, 3786, 4378, 4810, 5079, 4212]}, "ESG综合得分": {"mean": [null, null, null, null, null, null, null, null, 73.3233, 72.7092, 73.5394, 73.6281, 73.1635, 72.801, 72.5232, 72.3031, 72.9972, 73.484, 73.1391, 73.493, 73.235, 73.468, 74.2175, 71.8898], "median": [null, null, null, null, null, null, null, null, 73.27, 72.825, 73.63, 73.93, 73.46, 73.13, 72.82, 72.825, 73.375, 73.82, 73.71, 74.05, 73.2, 73.425, 73.875, 71.14], "n": [0, 0, 0, 0, 0, 0, 0, 0, 1374, 1660, 1957, 2179, 2190, 2224, 2397, 2592, 3024, 3272, 3374, 3681, 4278, 4708, 5036, 5041]}, "ESG综合赋分": {"mean": [null, null, null, null, null, null, null, null, 4.1616, 4.0458, 4.2039, 4.2285, 4.1347, 4.0621, 4.0104, 3.9688, 4.1065, 4.1953, 4.1417, 4.2024, 4.158, 4.1948, 4.3467, 3.9026], "median": [null, null, null, null, null, null, null, null, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0], "n": [0, 0, 0, 0, 0, 0, 0, 0, 1374, 1660, 1957, 2179, 2190, 2224, 2397, 2592, 3024, 3272, 3374, 3681, 4278, 4708, 5036, 5041]}, "ESG得分_年均值": {"mean": [null, null, null, null, null, null, null, null, 4.0625, 4.0508, 4.1709, 4.2462, 4.1642, 4.0892, 4.0497, 3.9813, 4.0872, 4.1701, 4.0681, 4.0425, 4.1293, 4.1654, 4.2879, 4.0204], "median": [null, null, null, null, null, null, null, null, 4.0, 4.0, 4.0, 4.25, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0], "n": [0, 0, 0, 0, 0, 0, 0, 0, 1392, 1678, 1982, 2208, 2220, 2253, 2427, 2623, 3053, 3304, 3404, 3729, 4279, 4707, 5035, 5041]}, "E得分": {"mean": [null, null, null, null, null, null, null, null, 58.447, 58.2963, 58.8645, 59.554, 60.0591, 59.8666, 59.4411, 59.2953, 59.7364, 60.3439, 61.037, 61.4531, 61.9895, 62.4815, 63.8145, 64.3267], "median": [null, null, null, null, null, null, null, null, 59.19, 58.605, 58.71, 59.25, 59.74, 59.73, 59.35, 59.255, 59.59, 59.88, 60.63, 61.21, 61.3, 61.55, 62.235, 62.43], "n": [0, 0, 0, 0, 0, 0, 0, 0, 1374, 1660, 1957, 2179, 2190, 2224, 2397, 2592, 3024, 3272, 3374, 3681, 4278, 4708, 5036, 5041]}, "S得分": {"mean": [null, null, null, null, null, null, null, null, 70.4386, 69.3825, 71.8958, 72.2944, 72.2441, 71.8404, 71.8537, 72.1618, 73.717, 75.877, 76.4403, 76.1029, 76.9583, 76.8257, 76.712, 80.2097], "median": [null, null, null, null, null, null, null, null, 69.89, 69.32, 72.27, 72.63, 72.67, 72.43, 72.4, 72.56, 74.285, 76.34, 77.195, 76.76, 77.23, 77.015, 76.37, 80.36], "n": [0, 0, 0, 0, 0, 0, 0, 0, 1374, 1660, 1957, 2179, 2190, 2224, 2397, 2592, 3024, 3272, 3374, 3681, 4278, 4708, 5036, 5041]}, "G得分": {"mean": [null, null, null, null, null, null, null, null, 82.7691, 82.2192, 82.1455, 81.7712, 80.5074, 80.0341, 79.6399, 79.0457, 79.3258, 78.6072, 77.1381, 77.9095, 78.3319, 78.5555, 79.508, 79.0878], "median": [null, null, null, null, null, null, null, null, 82.9, 82.64, 82.64, 82.44, 81.65, 81.36, 81.0, 80.585, 80.87, 79.82, 79.175, 79.99, 79.32, 79.64, 80.4, 79.96], "n": [0, 0, 0, 0, 0, 0, 0, 0, 1374, 1660, 1957, 2179, 2190, 2224, 2397, 2592, 3024, 3272, 3374, 3681, 4278, 4708, 5036, 5041]}, "Size": {"mean": [21.0235, 21.0991, 21.2262, 21.2797, 21.3241, 21.4337, 21.571, 21.6141, 21.7211, 21.7823, 21.83, 21.8623, 21.9742, 22.0712, 22.1505, 22.2213, 22.1951, 22.2735, 22.31, 22.3, 22.2854, 22.2694, 22.2678, 22.2904], "median": [20.9447, 21.0256, 21.155, 21.1766, 21.2446, 21.3574, 21.4438, 21.455, 21.5367, 21.5829, 21.6164, 21.6606, 21.7836, 21.9015, 21.9999, 22.0747, 22.0575, 22.0916, 22.1108, 22.0723, 22.0546, 22.0446, 22.0341, 22.0531], "n": [959, 1002, 1033, 1123, 1141, 1160, 1234, 1345, 1441, 1754, 2031, 2220, 2234, 2296, 2469, 2712, 3128, 3330, 3473, 3829, 4381, 4811, 5084, 5051]}, "ROA": {"mean": [0.0292, 0.025, 0.0315, 0.0303, 0.0161, 0.0337, 0.053, 0.0374, 0.0467, 0.0612, 0.0572, 0.0459, 0.0409, 0.0413, 0.0382, 0.0455, 0.0523, 0.0349, 0.036, 0.0403, 0.0445, 0.0342, 0.0265, 0.0164], "median": [0.037, 0.032, 0.032, 0.0306, 0.025, 0.0313, 0.0467, 0.0331, 0.041, 0.0549, 0.0515, 0.04, 0.036, 0.0358, 0.0356, 0.0401, 0.0457, 0.0388, 0.0391, 0.0419, 0.0456, 0.0371, 0.0312, 0.0239], "n": [959, 1002, 1031, 1123, 1140, 1160, 1234, 1345, 1441, 1754, 2031, 2220, 2234, 2296, 2469, 2712, 3127, 3330, 3473, 3826, 4381, 4811, 5084, 5051]}, "TobinQ": {"mean": [1.6922, 1.4587, 1.2987, 1.1937, 1.1249, 1.3354, 2.2365, 1.3474, 2.2478, 2.2936, 1.6255, 1.5791, 1.8512, 2.1553, 3.1304, 2.4859, 1.983, 1.5499, 1.823, 2.0502, 2.1782, 1.8352, 1.8704, 1.8948], "median": [1.5826, 1.3423, 1.2211, 1.1361, 1.0747, 1.2138, 1.9238, 1.2106, 1.9121, 1.837, 1.3761, 1.3456, 1.5183, 1.7702, 2.4372, 2.0551, 1.6645, 1.3346, 1.4878, 1.589, 1.6941, 1.4758, 1.546, 1.5406], "n": [959, 1002, 1033, 1123, 1141, 1160, 1234, 1345, 1441, 1754, 2031, 2220, 2234, 2296, 2469, 2712, 3128, 3330, 3473, 3826, 4381, 4811, 5084, 5051]}}, "n_firms": {"2001": 959, "2002": 1002, "2003": 1033, "2004": 1123, "2005": 1141, "2006": 1160, "2007": 1234, "2008": 1345, "2009": 1441, "2010": 1754, "2011": 2031, "2012": 2220, "2013": 2234, "2014": 2296, "2015": 2469, "2016": 2712, "2017": 3128, "2018": 3330, "2019": 3473, "2020": 3829, "2021": 4381, "2022": 4811, "2023": 5084, "2024": 5051}};
+const C1='#1f4e79', C2='#c07a12';
+const Y=D.years;
+let selL='Mshare', selR='ESG综合得分';
+
+function opts(sel, cur){
+  const cats=[...new Set(Object.values(D.vars).map(v=>v.cat))];
+  sel.innerHTML=cats.map(c=>'<optgroup label="'+c+'">'+
+    Object.keys(D.vars).filter(k=>D.vars[k].cat===c)
+      .map(k=>'<option value="'+k+'"'+(k===cur?' selected':'')+'>'+D.vars[k].name+'（'+D.vars[k].unit+'）</option>').join('')+
+    '</optgroup>').join('');
+}
+function stat(){ return document.querySelector('input[name=stat]:checked').value; }
+function series(k){
+  const m=D.vars[k];
+  return D.data[k][stat()].map(v=>v===null?null:+(v*m.scale).toFixed(3));
+}
+function extent(a){
+  const v=a.filter(x=>x!==null);
+  if(!v.length) return [0,1];
+  const mn=Math.min(...v), mx=Math.max(...v);
+  const pad=(mx-mn)*0.12 || Math.max(1,Math.abs(mx)*0.1);
+  return [Math.max(0,mn-pad), mx+pad];
+}
+function fmt(x){ return (Math.abs(x)>=100? x.toFixed(1) : Math.abs(x)>=10? x.toFixed(2) : x.toFixed(3)); }
+
+function render(){
+  selL=document.getElementById('selL').value;
+  selR=document.getElementById('selR').value;
+  const a=series(selL), b=series(selR), mL=D.vars[selL], mR=D.vars[selR];
+  const svg=document.getElementById('chart');
+  const W=960,H=430,L=76,R=76,T=28,B=52, iw=W-L-R, ih=H-T-B;
+  const [lo1,hi1]=extent(a), [lo2,hi2]=extent(b);
+  const x=i=>L+iw*i/(Y.length-1);
+  const y1=v=>T+ih-(v-lo1)/(hi1-lo1)*ih;
+  const y2=v=>T+ih-(v-lo2)/(hi2-lo2)*ih;
+  let s='<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#ffffff"/>';
+  // 网格（按左轴 5 档）
+  for(let i=0;i<=4;i++){
+    const yy=T+ih*i/4;
+    s+='<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="#e8ecf1" stroke-width="1"/>';
+    s+='<text x="'+(L-9)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="'+C1+'">'+fmt(hi1-(hi1-lo1)*i/4)+'</text>';
+    s+='<text x="'+(W-R+9)+'" y="'+(yy+4)+'" text-anchor="start" font-size="11" fill="'+C2+'">'+fmt(hi2-(hi2-lo2)*i/4)+'</text>';
+  }
+  s+='<line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(T+ih)+'" stroke="#aab3c0"/>';
+  s+='<line x1="'+(W-R)+'" y1="'+T+'" x2="'+(W-R)+'" y2="'+(T+ih)+'" stroke="#aab3c0"/>';
+  s+='<line x1="'+L+'" y1="'+(T+ih)+'" x2="'+(W-R)+'" y2="'+(T+ih)+'" stroke="#aab3c0"/>';
+  Y.forEach((yr,i)=>{ s+='<text x="'+x(i)+'" y="'+(T+ih+20)+'" text-anchor="middle" font-size="10.5" fill="#6b7686">'+yr+'</text>'; });
+  s+='<text x="'+(L-9)+'" y="'+(T-9)+'" text-anchor="end" font-size="11" fill="'+C1+'">'+mL.unit+'</text>';
+  s+='<text x="'+(W-R+9)+'" y="'+(T-9)+'" text-anchor="start" font-size="11" fill="'+C2+'">'+mR.unit+'</text>';
+  // 折线
+  function line(arr,yf,color,dash){
+    const pts=arr.map((v,i)=>v===null?null:[x(i),yf(v)]).filter(Boolean);
+    if(!pts.length) return '';
+    let o='<polyline fill="none" stroke="'+color+'" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"'+dash+' points="'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'"/>';
+    pts.forEach(p=>{o+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.4" fill="#fff" stroke="'+color+'" stroke-width="2"/>';});
+    return o;
+  }
+  s+=line(a,y1,C1,'');
+  s+=line(b,y2,C2,' stroke-dasharray="7 4"');
+  // 起始年份标注
+  const firstY=(arr)=>{const i=arr.findIndex(v=>v!==null);return i<0?null:Y[i];};
+  s+='<text x="'+(L+6)+'" y="'+(T+16)+'" font-size="11" fill="'+C1+'">'+mL.name+'（起 '+firstY(a)+'）</text>';
+  s+='<text x="'+(W-R-6)+'" y="'+(T+16)+'" text-anchor="end" font-size="11" fill="'+C2+'">'+mR.name+'（起 '+firstY(b)+'）</text>';
+  s+='<text x="'+(W-R)+'" y="'+(H-8)+'" text-anchor="end" font-size="11" fill="#6b7686">年份</text>';
+  // hover
+  const bw=iw/(Y.length-1);
+  Y.forEach((yr,i)=>{
+    s+='<rect x="'+(x(i)-bw/2)+'" y="'+T+'" width="'+bw+'" height="'+ih+'" fill="transparent" data-i="'+i+'" class="hot"/>';
+  });
+  svg.innerHTML=s;
+
+  document.getElementById('legend').innerHTML=
+    '<span><i style="background:'+C1+'"></i><b style="color:'+C1+'">左轴</b>　'+mL.name+'（'+mL.unit+'）</span>'+
+    '<span><i style="background:'+C2+'"></i><b style="color:'+C2+'">右轴</b>　'+mR.name+'（'+mR.unit+'）</span>';
+  document.getElementById('kv').innerHTML=
+    '<b>左轴</b><span>'+mL.name+'：'+mL.note+'</span>'+
+    '<b>右轴</b><span>'+mR.name+'：'+mR.note+'</span>'+
+    '<b>统计量</b><span>'+(stat()==='mean'?'逐年公司—年度均值':'逐年公司—年度中位数')+'；逐年样本公司数见下表</span>';
+
+  const t=document.getElementById('tbl');
+  t.innerHTML='<tr><th>年份</th><th>'+mL.name+'（'+mL.unit+'）</th><th>'+mR.name+'（'+mR.unit+'）</th><th>样本公司数</th></tr>'+
+    Y.map((yr,i)=>'<tr><td>'+yr+'</td><td>'+(a[i]===null?'—':a[i].toFixed(3))+'</td><td>'+(b[i]===null?'—':b[i].toFixed(3))+'</td><td>'+D.n_firms[yr]+'</td></tr>').join('');
+
+  const tip=document.getElementById('tip');
+  svg.querySelectorAll('.hot').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{
+      const i=+el.dataset.i;
+      tip.innerHTML='<b>'+Y[i]+' 年</b>　样本 '+D.n_firms[Y[i]]+' 家<br>'+mL.name+'：'+(a[i]===null?'—':a[i].toFixed(3)+' '+mL.unit)+'<br>'+mR.name+'：'+(b[i]===null?'—':b[i].toFixed(3)+' '+mR.unit);
+      tip.style.opacity=1;
+    });
+    el.addEventListener('mousemove',e=>{
+      const box=svg.getBoundingClientRect();
+      tip.style.left=Math.min(e.clientX-box.left+14,box.width-230)+'px';
+      tip.style.top=(e.clientY-box.top-10)+'px';
+    });
+    el.addEventListener('mouseleave',()=>tip.style.opacity=0);
+  });
+}
+function downloadSVG(){
+  const c=document.getElementById('chart').cloneNode(true);
+  c.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  c.querySelectorAll('.hot').forEach(e=>e.remove());
+  const src='<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(c);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([src],{type:'image/svg+xml;charset=utf-8'}));
+  a.download='图1_真实数据_年度趋势.svg'; a.click(); URL.revokeObjectURL(a.href);
+}
+function copyTable(){
+  const a=series(selL),b=series(selR),mL=D.vars[selL],mR=D.vars[selR];
+  const csv='year,'+mL.name+'('+mL.unit+'),'+mR.name+'('+mR.unit+'),样本公司数\n'+
+    Y.map((y,i)=>[y,a[i]===null?'':a[i],b[i]===null?'':b[i],D.n_firms[y]].join(',')).join('\n');
+  navigator.clipboard.writeText(csv).then(()=>alert('当前两列数据已复制')).catch(()=>alert('复制失败，请从下方表格手动选取'));
+}
+function reset(){
+  opts(document.getElementById('selL'),'Mshare'); opts(document.getElementById('selR'),'ESG综合得分');
+  document.querySelector('input[value=mean]').checked=true; render();
+}
+opts(document.getElementById('selL'),'Mshare');
+opts(document.getElementById('selR'),'ESG综合得分');
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双折线图 · 上市公司高管数字化背景与综试区政策</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"
+        onerror="this.onerror=null;this.src='https://unpkg.com/echarts@5/dist/echarts.min.js'"></script>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --line:#e4e7ec; --soft:#f1f4f8;
+    --text:#1c2431; --muted:#6b7686; --brand:#1f4e79; --brand2:#3b7bbf;
+    --red:#c8342a; --amber:#b26a00;
+    --warnbg:#fff3f1; --warnline:#ffc9c2; --warntx:#9c1c14;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:28px 18px 70px;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.65}
+  .wrap{max-width:1080px;margin:0 auto}
+  h1{font-size:24px;margin:0 0 6px;letter-spacing:.2px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+  h2{font-size:18px;margin:0 0 3px}
+  h3{font-size:14px;margin:24px 0 8px;color:var(--brand)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:18px 20px;margin-bottom:18px}
+  .note{color:var(--muted);font-size:12.5px;margin:2px 0 14px}
+  .banner{background:var(--warnbg);border:1px solid var(--warnline);
+    border-left:4px solid var(--red);border-radius:8px;padding:13px 16px;
+    margin-bottom:18px;color:var(--warntx);font-size:13px}
+  .banner b{font-size:14px}
+  .banner ul{margin:8px 0 0;padding-left:20px}
+  .banner li{margin:3px 0}
+  .ok{background:#eef6f1;border:1px solid #c9e6d6;border-left:4px solid #159c5a;
+    border-radius:8px;padding:12px 16px;margin-bottom:18px;font-size:13px;color:#12663e}
+  .badge{display:inline-block;font-size:11px;padding:2px 9px;border-radius:12px;
+    margin-left:8px;vertical-align:middle;font-weight:600}
+  .badge.real{background:#e6f2ea;color:#12663e;border:1px solid #b9ddc7}
+  .badge.demo{background:#fff0ed;color:var(--red);border:1px solid #ffc9c2}
+  .chart{width:100%;height:400px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 20px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .stat .v{font-size:22px;font-weight:600;color:var(--brand);margin-top:3px}
+  .stat .u{font-size:11px;color:var(--muted)}
+  table{border-collapse:collapse;width:100%;font-size:12.5px}
+  th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:right}
+  th{background:var(--soft);color:var(--muted);font-weight:600;position:sticky;top:0}
+  td:first-child,th:first-child{text-align:left}
+  .scroll{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+  details{margin-top:14px;border:1px solid var(--line);border-radius:8px;padding:11px 14px;background:#fcfcfd}
+  summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--brand)}
+  textarea{width:100%;height:150px;margin-top:10px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;
+    border:1px solid var(--line);border-radius:6px;padding:9px;resize:vertical;background:#fff;color:var(--text)}
+  .bar{display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap}
+  button{font:inherit;font-size:12.5px;padding:6px 13px;border-radius:6px;
+    border:1px solid var(--line);background:#fff;color:var(--text);cursor:pointer}
+  button:hover{border-color:var(--brand2);color:var(--brand)}
+  button.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+  button.primary:hover{background:#173d5e;color:#fff}
+  .msg{font-size:12.5px;color:var(--muted)}
+  code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:12px}
+  pre{background:#f7f9fb;border:1px solid var(--line);border-radius:8px;padding:13px;
+    overflow:auto;font:12px/1.65 ui-monospace,Menlo,Consolas,monospace;color:#33404f}
+  .foot{color:var(--muted);font-size:12px;margin-top:22px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>双折线图 · 上市公司高管数字化背景与综试区政策</h1>
+  <div class="sub">齐玥 · 电商实验2401班　|　生成时间：2026-12-03　|　全部数值可复现，示例数据已显式标注</div>
+
+  <div class="banner">
+    <b>⚠ 数据核查结论：目前两个数据文件里都没有「高管数字化背景」变量</b>
+    <ul>
+      <li><b>华证季度数据09-25年.xlsx</b>（18 列）：证券代码、季度日期、ESG 综合及 E/S/G 评级·赋分·得分、行业分类 —— 无高管个人信息。</li>
+      <li><b>控制变量…已缩尾(2).dta</b>（46 列）：2001–2024、59,241 公司-年度、5,271 家公司，全部为财务与治理控制变量 —— 无高管数字化背景。</li>
+      <li>因此<b>图 2 用的是上一次留下的示例数据，非真实统计结果</b>，仅用于确定版式；页面提供粘贴真实数据即时重绘。</li>
+      <li><b>图 1 为真实数据</b>：来自上述公司面板 + 8 批国务院批复名单生成的政策虚拟变量。</li>
+    </ul>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">样本公司-年度</div><div class="v" id="s1">—</div><div class="u">2001–2024</div></div>
+    <div class="stat"><div class="k">样本公司数</div><div class="v" id="s2">—</div><div class="u">家上市公司</div></div>
+    <div class="stat"><div class="k">综试区批复地区</div><div class="v" id="s3">—</div><div class="u">8 批 / 归并 193 个地级单元</div></div>
+    <div class="stat"><div class="k">did=1 公司-年度</div><div class="v" id="s4">—</div><div class="u">政策已生效</div></div>
+  </div>
+
+  <div class="card">
+    <h2>图 1　跨境电商综试区政策覆盖趋势<span class="badge real">真实数据</span></h2>
+    <div class="note">两条折线：① 所在城市最终获批综试区的公司占比（treat=1，含政策生效前）；② 政策已生效的公司占比（did=1）。两线之差即「已获批但尚未生效」的部分，直观呈现政策分批推进。</div>
+    <div class="bar" style="margin:0 0 6px">
+      <span class="msg">城市口径：</span>
+      <button class="primary" id="btnR" onclick="setMode('revised')">归并修正（默认）</button>
+      <button id="btnS" onclick="setMode('strict')">严格字面匹配</button>
+      <span class="msg" id="mnote"></span>
+    </div>
+    <div id="c1" class="chart"></div>
+    <div class="note" style="margin-top:10px">
+      <b>为什么要两种口径：</b>公司「所属城市」里有大量县级市（江阴、昆山、义乌…），
+      其中「义乌市」本身就是名单第 3 批明确批复的综试区。严格按字面匹配会把它们误判为对照组；
+      归并口径按 <code>城市归并映射.csv</code> 把县级市归到所属地级单元。删掉该映射文件重跑即回到严格口径。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>图 2　高管数字化背景随时间变化<span class="badge demo" id="b2">示例数据 · 非真实</span></h2>
+    <div class="note" id="n2">两条折线：① 有数字化背景高管的公司占比（%）；② 数字化背景高管占全部高管比例（%）。<b style="color:var(--red)">当前为示例数据，不能作为实证结论。</b> 在下方粘贴真实数据即可立即重绘并去掉水印。</div>
+    <div id="c2" class="chart"></div>
+    <details>
+      <summary>填入真实数据，一键重绘图 2</summary>
+      <div class="note" style="margin-top:9px">
+        粘贴三列 CSV（含表头）：<code>year,公司占比(%),高管占比(%)</code>，例如
+        <code>2015,14.5,6.9</code>。也支持直接粘贴 Excel 复制的两列/三列（用逗号或制表符分隔）。
+        年份需落在 2001–2024；缺失年份自动跳过。
+      </div>
+      <textarea id="ta" placeholder="year,公司占比(%),高管占比(%)
+2001,2.1,0.8
+2002,2.45,0.93
+..."></textarea>
+      <div class="bar">
+        <button class="primary" onclick="applyData()">用这份数据重绘</button>
+        <button onclick="resetDemo()">恢复示例</button>
+        <span class="msg" id="msg">等待输入…</span>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>图 1 逐年明细（真实数据）</h2>
+    <div class="note">treat/post/did 由「城市×年份」政策面板按 <code>所属城市 + year</code> 左连接生成；未匹配城市（从未获批）视为对照组，全部置 0。<b>本表随图 1 的口径按钮同步切换。</b></div>
+    <div class="scroll"><table id="tbl"><thead><tr>
+      <th>年份</th><th>样本公司数</th><th>treat=1</th><th>did=1</th>
+      <th>treat 占比(%)</th><th>did 占比(%)</th><th>累计批复地区数</th>
+    </tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <h2>口径与复现</h2>
+    <h3>Stata：把政策虚拟变量合并回原公司面板</h3>
+    <pre>use "上市公司 控制变量_剔除金融剔除ST或PT已缩尾(2).dta", clear
+merge 1:1 stkcd year using "综试区DID_公司年度_精简.dta", ///
+    keepusing(treat post did policy_year first_batch) nogen
+
+* 描述性检查
+tab year did
+* 多期 DID（把 Y 换成你的被解释变量，$controls 换成控制变量）
+* xtset stkcd year
+* reghdfe Y did $controls, absorb(stkcd year) vce(cluster stkcd)</pre>
+    <h3>变量定义</h3>
+    <div class="note" style="line-height:1.9">
+      <code>treat</code> = 公司所在地级行政区最终获批综试区（1/0，不随年份变化）；<br>
+      <code>post</code> = 该城市获批当年及以后（1/0）；<br>
+      <code>did</code> = treat × post，即多期 DID 核心解释变量；<br>
+      <code>policy_year</code> = 该城市首批获批年份，未获批为 0。<br>
+      第八批（国函〔2025〕40 号）含海南全岛并撤销海口、三亚、阿拉山口市级综试区；2020 年 1 月「零售进口试点扩围」是另一政策，未混入名单。
+    </div>
+    <h3>数据文件</h3>
+    <div class="note" style="line-height:1.9">
+      <code>公司面板_含政策虚拟变量.csv</code> 全列（52 列，Excel 可开）　·
+      <code>综试区DID_公司年度_精简.dta</code> Stata 精简面板　·
+      <code>年度汇总_政策覆盖.csv</code> 逐年汇总　·
+      <code>政策变量匹配诊断.txt</code> 双口径匹配率与未匹配城市　·
+      <code>城市归并映射.csv</code> 县级市→地级单元（可编辑，删掉即回严格口径）　·
+      <code>chart_dual_line.json</code> 绘图数据　·
+      <code>生成双折线图.py</code> 一键复现全部产物
+    </div>
+  </div>
+
+  <div class="foot">真实部分可复现 · 示例部分已标注 · 图 2 需补「高管数字化背景」原始数据后方可作为实证结论</div>
+</div>
+
+<script>
+var D = {"years": [2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024], "pct_treat": [88.53, 88.22, 88.38, 88.51, 88.43, 88.53, 89.06, 89.44, 90.08, 90.42, 90.74, 90.59, 90.33, 90.42, 90.81, 91.45, 91.88, 91.68, 92.05, 92.3, 92.26, 92.18, 92.03, 92.02], "pct_did": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.32, 35.29, 36.13, 62.88, 74.32, 84.85, 85.12, 91.54, 91.37, 91.35], "n_firms": [959, 1002, 1033, 1123, 1141, 1160, 1234, 1345, 1441, 1754, 2031, 2220, 2234, 2296, 2469, 2712, 3128, 3330, 3473, 3829, 4381, 4811, 5084, 5051], "n_treat": [849, 884, 913, 994, 1009, 1027, 1099, 1203, 1298, 1586, 1843, 2011, 2018, 2076, 2242, 2480, 2874, 3053, 3197, 3534, 4042, 4435, 4679, 4648], "n_did": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 82, 957, 1130, 2094, 2581, 3249, 3729, 4404, 4645, 4614], "cum_regions": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 13, 13, 35, 59, 105, 105, 165, 165, 165], "pct_treat_s": [85.4, 84.93, 84.8, 84.68, 84.75, 84.31, 84.28, 84.16, 84.87, 84.83, 84.44, 84.28, 84.2, 84.23, 84.93, 85.21, 85.58, 85.35, 85.98, 86.08, 85.94, 85.78, 85.74, 85.78], "pct_did_s": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.2, 33.63, 34.46, 59.55, 69.97, 79.08, 79.16, 85.14, 85.07, 85.11], "n_treat_s": [819, 851, 876, 951, 967, 978, 1040, 1132, 1223, 1488, 1715, 1871, 1881, 1934, 2097, 2311, 2677, 2842, 2986, 3296, 3765, 4127, 4359, 4333], "n_did_s": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 79, 912, 1078, 1983, 2430, 3028, 3468, 4096, 4325, 4299], "match_pct": 91.14, "match_pct_s": 85.28, "demo": [[2001, 2.1, 0.8], [2002, 2.45, 0.93], [2003, 3.0, 1.17], [2004, 3.65, 1.46], [2005, 4.39, 1.8], [2006, 5.2, 2.18], [2007, 6.06, 2.6], [2008, 6.98, 3.05], [2009, 7.94, 3.52], [2010, 8.95, 4.03], [2011, 9.99, 4.57], [2012, 11.08, 5.12], [2013, 12.2, 5.71], [2014, 13.35, 6.31], [2015, 14.53, 6.93], [2016, 15.75, 7.58], [2017, 16.99, 8.24], [2018, 18.26, 8.93], [2019, 19.55, 9.63], [2020, 20.88, 10.35], [2021, 22.22, 11.09], [2022, 23.59, 11.84], [2023, 24.98, 12.61], [2024, 26.4, 13.4]]};
+var C1 = echarts.init(document.getElementById('c1'));
+var C2 = echarts.init(document.getElementById('c2'));
+var BRAND='#1f4e79', RED='#c8342a', AMBER='#b26a00', MUTED='#6b7686', LINE='#e4e7ec';
+var MODE = 'revised';
+
+function M(){
+  return MODE==='strict'
+    ? {a:D.pct_treat_s, b:D.pct_did_s, nt:D.n_treat_s, nd:D.n_did_s,
+       mp:D.match_pct_s, label:'严格字面匹配'}
+    : {a:D.pct_treat,   b:D.pct_did,   nt:D.n_treat,   nd:D.n_did,
+       mp:D.match_pct,   label:'归并修正口径'};
+}
+function renderStats(){
+  var m=M();
+  document.getElementById('s1').textContent = D.n_firms.reduce(function(a,b){return a+b},0).toLocaleString();
+  document.getElementById('s2').textContent = '5,271';
+  document.getElementById('s3').textContent = '181';
+  document.getElementById('s4').textContent = m.nd.reduce(function(a,b){return a+b},0).toLocaleString();
+  document.getElementById('mnote').textContent = m.label+' · 城市匹配率 '+m.mp+'%';
+}
+function renderTable(){
+  var tb=document.querySelector('#tbl tbody'); tb.innerHTML='';
+  var m=M();
+  D.years.forEach(function(y,i){
+    var tr=document.createElement('tr');
+    [y, D.n_firms[i].toLocaleString(), m.nt[i].toLocaleString(), m.nd[i].toLocaleString(),
+     m.a[i].toFixed(2), m.b[i].toFixed(2), D.cum_regions[i]]
+     .forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
+    tb.appendChild(tr);
+  });
+}
+renderStats(); renderTable();
+
+function baseOpt(x, series, yName, maxY){
+  return {
+    animationDuration: 700,
+    grid:{left:64,right:26,top:52,bottom:52},
+    tooltip:{trigger:'axis', backgroundColor:'#fff',borderColor:LINE,borderWidth:1,
+      textStyle:{color:'#1c2431',fontSize:12.5},
+      axisPointer:{type:'line',lineStyle:{color:'#b6c0cc',type:'dashed'}}},
+    legend:{top:8,itemWidth:22,itemHeight:11,textStyle:{color:MUTED,fontSize:12}},
+    xAxis:{type:'category',data:x,boundaryGap:false,
+      axisLine:{lineStyle:{color:'#c9d0d9'}},axisTick:{show:false},
+      axisLabel:{color:MUTED,fontSize:11,interval:1}},
+    yAxis:{type:'value',name:yName,min:0,max:maxY,nameTextStyle:{color:MUTED,fontSize:11},
+      axisLine:{show:false},axisTick:{show:false},
+      axisLabel:{color:MUTED,fontSize:11},
+      splitLine:{lineStyle:{color:LINE,type:'solid'}}},
+    series:series
+  };
+}
+function line(name,data,color,symbol,area){
+  return {name:name,type:'line',data:data,smooth:false,symbol:symbol,symbolSize:6,
+    lineStyle:{width:2.6,color:color},itemStyle:{color:color},
+    areaStyle: area ? {color:color,opacity:0.07} : undefined,
+    emphasis:{focus:'series'}};
+}
+
+function drawC1(){
+  var m=M();
+  C1.setOption(baseOpt(D.years, [
+    line('所在城市已获批综试区（treat=1）公司占比', m.a, BRAND, 'circle', false),
+    line('政策已生效（did=1）公司占比', m.b, RED, 'rect', false)
+  ], '占当年样本公司数比例（%）', 100), true);
+}
+function setMode(x){
+  MODE=x;
+  document.getElementById('btnR').className = x==='revised' ? 'primary' : '';
+  document.getElementById('btnS').className = x==='strict'  ? 'primary' : '';
+  renderStats(); renderTable(); drawC1();
+}
+drawC1();
+
+var demoYears = D.demo.map(function(r){return r[0]});
+function drawC2(years, a, b, isDemo){
+  var opt = baseOpt(years, [
+    line('有数字化背景高管的公司占比(%)', a, BRAND, 'circle', false),
+    line('数字化背景高管占全部高管比例(%)', b, AMBER, 'rect', false)
+  ], '比例（%）', null);
+  opt.yAxis.max = function(v){ return Math.ceil(v.max*1.18) || 30; };
+  if(isDemo){
+    opt.graphic=[{type:'group',left:'center',top:'42%',children:[
+      {type:'text',style:{text:'示例数据 · 非真实统计结果',fill:'#c8342a',
+        font:'600 26px "PingFang SC",sans-serif',textAlign:'center'},left:'center'},
+      {type:'text',style:{text:'请在下方粘贴真实数据后重绘',fill:'#9c1c14',
+        font:'14px "PingFang SC",sans-serif',textAlign:'center'},top:38,left:'center'}]}];
+    opt.series.forEach(function(s){s.lineStyle.opacity=0.42;s.areaStyle={color:s.itemStyle.color,opacity:0.05};});
+  }
+  C2.setOption(opt, true);
+}
+drawC2(demoYears, D.demo.map(function(r){return r[1]}), D.demo.map(function(r){return r[2]}), true);
+
+function applyData(){
+  var raw = document.getElementById('ta').value.trim();
+  var msg = document.getElementById('msg');
+  if(!raw){ msg.textContent='请先粘贴数据'; return; }
+  var rows=[], bad=0;
+  raw.split(/\r?\n/).forEach(function(ln){
+    if(!ln.trim()) return;
+    var p = ln.split(/[,\t;，]+/).map(function(s){return s.trim()});
+    if(p.length<3){bad++;return;}
+    var y=parseInt(p[0],10), a=parseFloat(p[1]), b=parseFloat(p[2]);
+    if(isNaN(y)||isNaN(a)||isNaN(b)){bad++;return;}
+    if(y<2001||y>2024){bad++;return;}
+    rows.push([y,a,b]);
+  });
+  if(rows.length<3){ msg.textContent='有效数据不足 3 年，请检查格式'; return; }
+  rows.sort(function(x,y){return x[0]-y[0]});
+  drawC2(rows.map(function(r){return r[0]}), rows.map(function(r){return r[1]}),
+         rows.map(function(r){return r[2]}), false);
+  var badge=document.getElementById('b2');
+  badge.textContent='已填入自定义数据'; badge.style.background='#e6f2ea';
+  badge.style.color='#12663e'; badge.style.borderColor='#b9ddc7';
+  document.getElementById('n2').innerHTML='两条折线：① 有数字化背景高管的公司占比（%）；② 数字化背景高管占全部高管比例（%）。<b style="color:#12663e">当前使用你粘贴的数据，共 '+rows.length+' 个年份。</b>';
+  msg.textContent='已重绘：'+rows.length+' 年'+(bad?('，跳过 '+bad+' 行无效/表头'):'');
+}
+function resetDemo(){
+  drawC2(demoYears, D.demo.map(function(r){return r[1]}), D.demo.map(function(r){return r[2]}), true);
+  var badge=document.getElementById('b2');
+  badge.textContent='示例数据 · 非真实'; badge.style.background='#fff0ed';
+  badge.style.color='#c8342a'; badge.style.borderColor='#ffc9c2';
+  document.getElementById('n2').innerHTML='两条折线：① 有数字化背景高管的公司占比（%）；② 数字化背景高管占全部高管比例（%）。<b style="color:var(--red)">当前为示例数据，不能作为实证结论。</b> 在下方粘贴真实数据即可立即重绘并去掉水印。';
+  document.getElementById('msg').textContent='已恢复示例数据';
+}
+window.addEventListener('resize',function(){C1.resize();C2.resize();});
+</script>
+</body>
+</html>

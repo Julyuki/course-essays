@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图 1　上市公司高管数字化背景的年度趋势（2001–2024）</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --line:#e4e7ec; --soft:#f1f4f8;
+    --text:#1c2431; --muted:#6b7686; --brand:#1f4e79; --brand2:#c07a12;
+    --red:#c8342a; --green:#12663e;
+    --warnbg:#fff3f1; --warnline:#ffc9c2; --warntx:#9c1c14;
+    --okbg:#eef6f1; --okline:#c9e6d6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:28px 18px 70px;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.65}
+  .wrap{max-width:1000px;margin:0 auto}
+  h1{font-size:24px;margin:0 0 6px;letter-spacing:.2px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+  h2{font-size:17px;margin:0 0 4px}
+  h3{font-size:14px;margin:20px 0 6px;color:var(--brand)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:18px 20px;margin-bottom:18px}
+  .note{color:var(--muted);font-size:12.5px;margin:2px 0 12px}
+  .banner{background:var(--warnbg);border:1px solid var(--warnline);
+    border-left:4px solid var(--red);border-radius:8px;padding:13px 16px;
+    margin-bottom:18px;color:var(--warntx);font-size:13px}
+  .banner.ok{background:var(--okbg);border-color:var(--okline);border-left-color:#159c5a;color:var(--green)}
+  .banner b{font-size:14px}
+  .banner ul{margin:8px 0 0;padding-left:20px}
+  .banner li{margin:3px 0}
+  .badge{display:inline-block;font-size:11px;padding:2px 9px;border-radius:12px;
+    margin-left:8px;vertical-align:middle;font-weight:600}
+  .badge.real{background:#e6f2ea;color:var(--green);border:1px solid #b9ddc7}
+  .badge.demo{background:#fff0ed;color:var(--red);border:1px solid var(--warnline)}
+  .chartbox{position:relative;width:100%}
+  svg{width:100%;height:auto;display:block}
+  .tip{position:absolute;pointer-events:none;background:rgba(28,36,49,.94);color:#fff;
+    font-size:12px;padding:7px 10px;border-radius:6px;line-height:1.5;
+    white-space:nowrap;opacity:0;transition:opacity .12s;z-index:5}
+  .legend{display:flex;gap:22px;flex-wrap:wrap;font-size:12.5px;margin:2px 0 6px;color:var(--muted)}
+  .legend i{display:inline-block;width:22px;height:3px;border-radius:2px;vertical-align:middle;margin-right:7px}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:middle;margin-right:7px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  button{font:inherit;font-size:13px;padding:7px 14px;border:1px solid var(--line);
+    background:#fff;color:var(--text);border-radius:7px;cursor:pointer}
+  button:hover{background:var(--soft)}
+  button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  button.primary:hover{background:#173c5d}
+  .radios{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;margin:10px 0 6px}
+  .radios label{cursor:pointer}
+  .hint{background:var(--soft);border-radius:7px;padding:10px 13px;font-size:12.5px;
+    color:var(--muted);margin:8px 0}
+  .hint code{color:var(--brand);font-size:12px}
+  textarea{width:100%;height:145px;margin-top:4px;padding:11px 12px;border:1px solid var(--line);
+    border-radius:7px;font:12px/1.55 ui-monospace,Menlo,Consolas,monospace;color:var(--text);background:#fcfdfe}
+  #msg{font-size:12.5px;color:var(--muted);margin-top:9px;min-height:18px}
+  details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+  summary{cursor:pointer;font-size:13px;color:var(--brand)}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;margin-top:10px}
+  th,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-weight:600;background:var(--soft)}
+  .kv{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;font-size:12.5px}
+  .kv b{color:var(--brand);font-weight:600}
+  code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:12px}
+  .foot{color:var(--muted);font-size:12px;text-align:center;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>图 1　上市公司高管数字化背景的年度趋势</h1>
+  <div class="sub">齐玥 · 电商实验2401班　|　2001–2024　|　描述性统计 · 折线图　|　生成于 2026-12-03</div>
+
+  <div class="banner" id="status">
+    <b>⚠ 当前为示例数据，不是实证结论</b>
+    <ul>
+      <li>已核查 <code>上市公司 控制变量_剔除金融剔除ST或PT已缩尾.dta</code>：46 列、59,241 公司—年度、5,271 家公司、2001–2024，<b>全部为财务与治理控制变量，不含「高管数字化背景」变量</b>（列名与中文标签中「数字 / 高管 / 背景 / digital / exec」零命中）。</li>
+      <li>因此本图的折线仅为<b>占位示例</b>，用于确定版式。填入真实数据后水印自动消失，方可作为作业结论。</li>
+      <li>下方支持粘贴「已汇总年度占比」或「公司×年度明细」，后者由页面自动汇总，无需你先算好。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>高管数字化背景随时间变化 <span class="badge demo" id="badge">示例数据 · 非真实</span></h2>
+    <div class="note" id="chartNote">两条折线：① 有数字化背景高管的公司占比（%）；② 数字化背景高管占全部高管比例（%）。<b style="color:var(--red)">当前为示例数据，不能作为实证结论。</b></div>
+    <div class="chartbox">
+      <svg id="chart" viewBox="0 0 960 420" role="img" aria-label="高管数字化背景年度趋势折线图"></svg>
+      <div class="tip" id="tip"></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#1f4e79"></i><span class="dot" style="background:#1f4e79"></span>有数字化背景高管的公司占比（%）</span>
+      <span><i style="background:#c07a12"></i><span class="dot" style="background:#c07a12"></span>数字化背景高管占全部高管比例（%）</span>
+    </div>
+    <div class="actions">
+      <button onclick="downloadSVG()">下载 SVG 图</button>
+      <button onclick="copyTable()">复制年度汇总表</button>
+    </div>
+    <details>
+      <summary>查看当前年度数值</summary>
+      <table id="tbl"></table>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>填入真实数据，一键重绘</h2>
+    <div class="radios">
+      <label><input type="radio" name="mode" value="agg" checked onchange="setMode()"> 已汇总的年度占比</label>
+      <label><input type="radio" name="mode" value="raw" onchange="setMode()"> 公司 × 年度明细（自动汇总）</label>
+    </div>
+    <div class="hint" id="hint"></div>
+    <textarea id="ta" spellcheck="false" placeholder="在此粘贴 CSV…"></textarea>
+    <div class="actions">
+      <button class="primary" onclick="applyData()">用这份数据重绘</button>
+      <button onclick="loadDemo()">载入示例数据</button>
+      <button onclick="clearData()">清空 / 恢复待填</button>
+    </div>
+    <div id="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>口径说明与取数路径</h2>
+    <h3>两条折线怎么算</h3>
+    <div class="kv">
+      <b>公司占比（%）</b><span>当年「至少有一名具备数字化背景高管」的上市公司数 ÷ 当年样本公司数 × 100</span>
+      <b>高管占比（%）</b><span>当年样本公司数字化背景高管人数合计 ÷ 高管总人数合计 × 100</span>
+      <b>分母</b><span>建议与 <code>.dta</code> 保持一致的样本（已剔除金融、ST/PT、已缩尾），逐年公司数见下表</span>
+    </div>
+    <h3>「高管数字化背景」通常怎么定义</h3>
+    <p style="font-size:12.5px;margin:4px 0">这类变量<b>不是现成的财务指标</b>，必须从高管个人简历文本里识别，常见口径是满足以下任一即记为 1：① 学历/专业为计算机、软件、电子信息、自动化、电子商务、信息管理等；② 曾在互联网、IT、通信、电子商务、数字经济类企业任职；③ 现任或曾任 CIO、CTO、技术/信息/数字化总监等职务。然后可构造公司—年度的 0/1 哑变量、人数、或占高管团队比例。</p>
+    <h3>数据从哪来</h3>
+    <p style="font-size:12.5px;margin:4px 0">CSMAR / CNRDS「高管人物特征」「董监高个人特征」、上市公司年报「董事、监事、高级管理人员情况」简历、Wind 高管简历库，或已整理好的「高管数字化背景」专题数据库。拿到后导出为 <code>证券代码, 年份, 是否有数字化背景高管</code>（可再加两列人数），直接粘到上面即可出图。</p>
+  </div>
+
+  <div class="card">
+    <h2>顺带确认：综试区政策虚拟变量已经做好了</h2>
+    <p style="font-size:12.5px;margin:4px 0">你贴的作业要求里「自己上网整理跨境电商综合试验区试点城市名单和设立年份，在 AI 帮助下变成政策虚拟变量」这部分，之前已经完成，<b>不用重新找</b>。成果都在本目录：</p>
+    <div class="kv" style="margin-top:8px">
+      <b>名单与批次</b><span><code>01_批次汇总.csv</code>、<code>02_综试区地区名单.csv</code>：8 批（2015/2016/2018/2019/2020/2022×2/2025），181 个批复地区</span>
+      <b>地级归并</b><span><code>城市归并映射.csv</code>、<code>04b_地级年份_DID_英文表头.csv</code>：归并后 193 个地级单元，2000–2025 城市×年份 <code>treat/post/did</code> 面板</span>
+      <b>合并到公司</b><span><code>公司面板_含政策虚拟变量.csv</code>（52 列）、<code>综试区DID_公司年度_精简.dta</code>；归并口径匹配率 91.14%，<code>did=1</code> 共 27,485 行</span>
+      <b>可复现</b><span><code>构建政策虚拟变量.py</code>、<code>构建政策虚拟变量.do</code>（Stata）、<code>生成双折线图.py</code></span>
+      <b>真实数据图</b><span><code>双折线图.html</code> 图 1 政策覆盖趋势、<code>图_双折线_政策覆盖趋势_真实数据.png</code></span>
+    </div>
+  </div>
+
+  <div class="foot">图 1 需补「高管数字化背景」原始数据后方可作为实证结论 · 政策虚拟变量部分为真实数据、可复现</div>
+</div>
+
+<script>
+const YEARS = Array.from({length:24},(_,i)=>2001+i);
+const NFIRMS = [959,1002,1033,1123,1141,1160,1234,1345,1441,1754,2031,2220,2234,2296,2469,2712,3128,3330,3473,3829,4381,4811,5084,5051];
+// 占位示例（与 双折线图.html / chart_dual_line.json 的 demo 一致，非真实统计）
+const DEMO = [[2001,2.1,0.8],[2002,2.45,0.93],[2003,3.0,1.17],[2004,3.65,1.46],[2005,4.39,1.8],[2006,5.2,2.18],[2007,6.06,2.6],[2008,6.98,3.05],[2009,7.94,3.52],[2010,8.95,4.03],[2011,9.99,4.57],[2012,11.08,5.12],[2013,12.2,5.71],[2014,13.35,6.31],[2015,14.53,6.93],[2016,15.75,7.58],[2017,16.99,8.24],[2018,18.26,8.93],[2019,19.55,9.63],[2020,20.88,10.35],[2021,22.22,11.09],[2022,23.59,11.84],[2023,24.98,12.61],[2024,26.4,13.4]];
+
+let STATE = {rows:[], real:false};
+const C1='#1f4e79', C2='#c07a12';
+
+function mode(){ return document.querySelector('input[name=mode]:checked').value; }
+function setMode(){
+  const h=document.getElementById('hint');
+  if(mode()==='agg'){
+    h.innerHTML='格式：<code>year, 公司占比(%), 高管占比(%)</code>（含表头也行，会自动跳过）。例：<code>2015,14.53,6.93</code>。<br>只填两列 <code>year, 公司占比(%)</code> 也可以，第二条线会自动隐藏。支持从 Excel 直接复制（逗号 / 制表符分隔）、空值年份自动跳过。';
+    document.getElementById('ta').placeholder='year,公司占比(%),高管占比(%)\n2015,14.53,6.93\n2016,15.75,7.58\n...';
+  }else{
+    h.innerHTML='格式 A（3 列）：<code>证券代码, year, 是否有数字化背景高管(0/1)</code> → 只算公司占比。<br>格式 B（5 列）：<code>证券代码, year, 是否有(0/1), 数字化背景高管人数, 高管总人数</code> → 两条线都算。<br>例：<code>000001,2015,1,2,15</code>。按年份自动汇总，行数不限。';
+    document.getElementById('ta').placeholder='证券代码,year,是否有,数字化背景人数,高管总人数\n000001,2015,1,2,15\n000002,2015,0,0,12\n...';
+  }
+}
+
+function parseLines(txt){
+  return txt.split(/\r?\n/)
+    .map(l=>l.trim()).filter(l=>l && !/^[#／\/]/.test(l))
+    .map(l=>l.split(/[,，;；\t]+|\s{1,}/).map(s=>s.trim()).filter(s=>s!==''))
+    .map(a=>a.map(Number))
+    .filter(a=>a.length>=2 && a.every(Number.isFinite));
+}
+
+function applyData(){
+  const txt=document.getElementById('ta').value;
+  const msg=document.getElementById('msg');
+  if(!txt.trim()){ msg.textContent='请先粘贴数据'; return; }
+  const lines=parseLines(txt);
+  if(!lines.length){ msg.textContent='没解析到有效数据行，请检查格式（第一列需为 2001–2024 的年份）'; return; }
+  let rows;
+  if(mode()==='agg'){
+    rows=lines.filter(a=>a[0]>1900&&a[0]<2100)
+      .map(a=>[a[0], Number.isFinite(a[1])?a[1]:null, (a.length>=3&&Number.isFinite(a[2]))?a[2]:null])
+      .filter(r=>Number.isFinite(r[1])).sort((x,z)=>x[0]-z[0]);
+  }else{
+    const m=new Map();
+    for(const a of lines){
+      const yy=a[1]; if(!Number.isFinite(yy)||yy<1900||yy>2100) continue;
+      if(!m.has(yy)) m.set(yy,{n:0,has:0,nd:0,nt:0,hasNum:false});
+      const o=m.get(yy); o.n++;
+      if(Number.isFinite(a[2])&&a[2]>0) o.has++;
+      if(a.length>=5&&Number.isFinite(a[3])&&Number.isFinite(a[4])&&a[4]>0){o.hasNum=true;o.nd+=a[3];o.nt+=a[4];}
+    }
+    rows=[...m.entries()].sort((x,z)=>x[0]-z[0])
+      .map(([yy,o])=>[yy, +(o.has/o.n*100).toFixed(2), (o.hasNum&&o.nt)?+(o.nd/o.nt*100).toFixed(2):null]);
+  }
+  if(!rows.length){ msg.textContent='没有可用的占比数值，请检查列内容'; return; }
+  STATE={rows, real:true};
+  render();
+  const n2=rows.filter(r=>Number.isFinite(r[2])).length;
+  msg.textContent='已重绘：'+rows.length+' 个年份'+(n2?'，两条线均有值':'，仅第一条线有值（第二列缺人数）')+'。水印已移除。';
+  const s=document.getElementById('status');
+  s.className='banner ok';
+  s.innerHTML='<b>✓ 已载入真实数据 · 共 '+rows.length+' 个年份</b><ul><li>图表水印已移除，可作为描述性统计结果使用。</li><li>如需替换数据，重新粘贴后点「用这份数据重绘」即可。</li></ul>';
+  const b=document.getElementById('badge'); b.className='badge real'; b.textContent='真实数据';
+  document.getElementById('chartNote').innerHTML='两条折线：① 有数字化背景高管的公司占比（%）；② 数字化背景高管占全部高管比例（%）。<b style="color:var(--green)">当前使用你粘贴的数据，共 '+rows.length+' 个年份。</b>';
+}
+
+function loadDemo(){
+  STATE={rows:DEMO.map(r=>[r[0],r[1],r[2]]),real:false};
+  render();
+  const s=document.getElementById('status');
+  s.className='banner';
+  s.innerHTML='<b>⚠ 当前为示例数据，不是实证结论</b><ul><li>已核查 <code>.dta</code>：46 列、59,241 公司—年度、2001–2024，<b>不含「高管数字化背景」变量</b>。</li><li>本图折线仅为占位示例，用于确定版式；填入真实数据后水印自动消失。</li></ul>';
+  const b=document.getElementById('badge'); b.className='badge demo'; b.textContent='示例数据 · 非真实';
+  document.getElementById('chartNote').innerHTML='两条折线：① 有数字化背景高管的公司占比（%）；② 数字化背景高管占全部高管比例（%）。<b style="color:var(--red)">当前为示例数据，不能作为实证结论。</b>';
+  document.getElementById('msg').textContent='已载入示例数据（仅用于看版式）。';
+}
+
+function clearData(){
+  document.getElementById('ta').value='';
+  STATE={rows:[],real:false};
+  render();
+  const s=document.getElementById('status');
+  s.className='banner';
+  s.innerHTML='<b>⚠ 等待真实数据</b><ul><li>图表区为空白坐标系，等待填入「高管数字化背景」数据。</li><li>本文件 <code>.dta</code> 中不含该变量，不能凭空作图。</li></ul>';
+  const b=document.getElementById('badge'); b.className='badge demo'; b.textContent='待填数据';
+  document.getElementById('msg').textContent='已清空。';
+}
+
+function render(){
+  const svg=document.getElementById('chart');
+  const W=960,H=420,L=68,R=26,T=26,B=52;
+  const iw=W-L-R, ih=H-T-B;
+  const rows=STATE.rows;
+  const years=rows.length?rows.map(r=>r[0]):YEARS;
+  const all=rows.flatMap(r=>[r[1],r[2]]).filter(v=>Number.isFinite(v));
+  let maxV=all.length?Math.max(...all):30;
+  maxV=Math.max(10,Math.ceil(maxV*1.15/5)*5);
+  const x=i=>L+(years.length===1?iw/2:iw*i/(years.length-1));
+  const y=v=>T+ih-(v/maxV)*ih;
+  let s='';
+  s+='<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#ffffff"/>';
+  // 网格 + y 轴刻度
+  const step=maxV<=20?2:5;
+  for(let v=0;v<=maxV;v+=step){
+    s+='<line x1="'+L+'" y1="'+y(v)+'" x2="'+(W-R)+'" y2="'+y(v)+'" stroke="#e8ecf1" stroke-width="1"/>';
+    s+='<text x="'+(L-10)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="#6b7686">'+v+'</text>';
+  }
+  // 坐标轴
+  s+='<line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(T+ih)+'" stroke="#aab3c0" stroke-width="1"/>';
+  s+='<line x1="'+L+'" y1="'+(T+ih)+'" x2="'+(W-R)+'" y2="'+(T+ih)+'" stroke="#aab3c0" stroke-width="1"/>';
+  // x 轴标签
+  years.forEach((yr,i)=>{
+    s+='<text x="'+x(i)+'" y="'+(T+ih+20)+'" text-anchor="middle" font-size="10.5" fill="#6b7686">'+yr+'</text>';
+  });
+  s+='<text x="'+(L-46)+'" y="'+(T-8)+'" font-size="11" fill="#6b7686">%</text>';
+  s+='<text x="'+(W-R)+'" y="'+(H-8)+'" text-anchor="end" font-size="11" fill="#6b7686">年份</text>';
+  // 折线
+  function series(idx,color,dash){
+    const pts=rows.map((r,i)=>Number.isFinite(r[idx])?[x(i),y(r[idx])]:null).filter(Boolean);
+    if(!pts.length) return '';
+    let o='<polyline fill="none" stroke="'+color+'" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"'+dash+' points="'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'"/>';
+    pts.forEach(p=>{o+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.6" fill="#ffffff" stroke="'+color+'" stroke-width="2"/>';});
+    return o;
+  }
+  s+=series(1,C1,'');
+  s+=series(2,C2,' stroke-dasharray="7 4"');
+  // 水印
+  if(!STATE.real){
+    s+='<g opacity="0.16" transform="rotate(-22 480 210)"><text x="480" y="200" text-anchor="middle" font-size="46" font-weight="700" fill="#c8342a">示例数据 · 非真实统计结果</text><text x="480" y="238" text-anchor="middle" font-size="22" fill="#9c1c14">请在下方粘贴真实数据后重绘</text></g>';
+  }else{
+    s+='<text x="'+(W-R)+'" y="'+(T+14)+'" text-anchor="end" font-size="11" fill="#12663e">数据来源：用户导入 · 样本年份 '+years[0]+'–'+years[years.length-1]+'</text>';
+  }
+  // hover 热区
+  if(rows.length){
+    const bw=iw/(rows.length-1||1);
+    rows.forEach((r,i)=>{
+      const cx=x(i);
+      s+='<rect x="'+(cx-bw/2)+'" y="'+T+'" width="'+bw+'" height="'+ih+'" fill="transparent" data-i="'+i+'" class="hot"/>';
+    });
+  }
+  svg.innerHTML=s;
+  // 表格
+  const t=document.getElementById('tbl');
+  if(!rows.length){ t.innerHTML='<tr><th>年份</th><th>公司占比(%)</th><th>高管占比(%)</th></tr><tr><td colspan="3" style="text-align:center;color:#6b7686">等待数据</td></tr>'; }
+  else{
+    t.innerHTML='<tr><th>年份</th><th>有数字化背景高管的公司占比(%)</th><th>数字化背景高管占比(%)</th><th>样本公司数(参考)</th></tr>'+
+      rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+(Number.isFinite(r[1])?r[1].toFixed(2):'—')+'</td><td>'+(Number.isFinite(r[2])?r[2].toFixed(2):'—')+'</td><td>'+(NFIRMS[YEARS.indexOf(r[0])]||'—')+'</td></tr>').join('');
+  }
+  // tooltip
+  const tip=document.getElementById('tip');
+  svg.querySelectorAll('.hot').forEach(el=>{
+    el.addEventListener('mouseenter',e=>{
+      const r=rows[+el.dataset.i]; if(!r) return;
+      tip.innerHTML='<b>'+r[0]+' 年</b><br>公司占比：'+(Number.isFinite(r[1])?r[1].toFixed(2)+'%':'—')+'<br>高管占比：'+(Number.isFinite(r[2])?r[2].toFixed(2)+'%':'—');
+      tip.style.opacity=1;
+    });
+    el.addEventListener('mousemove',e=>{
+      const box=svg.getBoundingClientRect();
+      tip.style.left=Math.min(e.clientX-box.left+14,box.width-190)+'px';
+      tip.style.top=(e.clientY-box.top-10)+'px';
+    });
+    el.addEventListener('mouseleave',()=>tip.style.opacity=0);
+  });
+}
+
+function downloadSVG(){
+  const svg=document.getElementById('chart');
+  const clone=svg.cloneNode(true);
+  clone.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  clone.querySelectorAll('.hot').forEach(e=>e.remove());
+  const src='<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(clone);
+  const blob=new Blob([src],{type:'image/svg+xml;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='图1_高管数字化背景趋势'+(STATE.real?'_真实数据':'_示例')+'.svg';
+  a.click(); URL.revokeObjectURL(a.href);
+}
+function copyTable(){
+  if(!STATE.rows.length){document.getElementById('msg').textContent='当前没有数据可复制';return;}
+  const csv='year,有数字化背景高管的公司占比(%),数字化背景高管占全部高管比例(%)\n'+
+    STATE.rows.map(r=>[r[0],Number.isFinite(r[1])?r[1]:'',Number.isFinite(r[2])?r[2]:''].join(',')).join('\n');
+  navigator.clipboard.writeText(csv).then(()=>document.getElementById('msg').textContent='年度汇总表已复制到剪贴板').catch(()=>document.getElementById('msg').textContent='复制失败，请从上方表格手动选取');
+}
+
+setMode();
+loadDemo();
+</script>
+</body>
+</html>
